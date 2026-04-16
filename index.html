@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>險ｺ譁ｭ螢ｫ繝槭せ繧ｿ繝ｼ�應ｸｭ蟆丈ｼ∵･ｭ險ｺ譁ｭ螢ｫ 荳蝠丈ｸ遲�</title>
+<meta name="description" content="荳ｭ蟆丈ｼ∵･ｭ險ｺ譁ｭ螢ｫ1谺｡隧ｦ鬨灘ｯｾ遲悶ょ�7遘醍岼縺ｮ荳蝠丈ｸ遲斐∫畑隱櫁ｧ｣隱ｬ縲∝�菴謎ｾ九〒螳悟�謾ｻ逡･縲�">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+ --primary: #6C5CE7;
+ --primary-dark: #5A4BD1;
+ --primary-light: #A29BFE;
+ --primary-bg: #F0EEFF;
+ --success: #00B894;
+ --success-bg: #E8F8F5;
+ --danger: #E17055;
+ --danger-bg: #FDEEEA;
+ --warning: #FDCB6E;
+ --bg: #F8F9FE;
+ --card: #FFFFFF;
+ --text: #2D3436;
+ --text-secondary: #636E72;
+ --text-muted: #B2BEC3;
+ --border: #E8E8F0;
+ --shadow: 0 2px 12px rgba(108,92,231,0.08);
+ --shadow-lg: 0 8px 32px rgba(108,92,231,0.12);
+ --radius: 16px;
+ --radius-sm: 10px;
+ --font: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100dvh; }
+
+/* ===== App Shell ===== */
+#app { max-width: 520px; margin: 0 auto; padding: 0 16px 100px; }
+
+/* ===== Header ===== */
+.app-header {
+ position: sticky; top: 0; z-index: 100;
+ background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+ margin: 0 -16px; padding: 16px 20px 14px;
+ display: flex; align-items: center; justify-content: space-between;
+}
+.app-title { font-size: 17px; font-weight: 600; color: #fff; letter-spacing: 0.5px; }
+.app-counter { font-size: 13px; color: rgba(255,255,255,0.75); font-weight: 500; }
+
+/* ===== Progress ===== */
+.progress-wrap { margin: 0 -16px; padding: 0 20px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); padding-bottom: 18px; }
+.progress-track { height: 4px; background: rgba(255,255,255,0.2); border-radius: 2px; }
+.progress-fill { height: 100%; background: #fff; border-radius: 2px; transition: width 0.5s cubic-bezier(.4,0,.2,1); min-width: 4px; }
+
+/* ===== Subject Tabs ===== */
+.subject-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 16px -16px 0; padding: 0 16px; scrollbar-width: none; }
+.subject-scroll::-webkit-scrollbar { display: none; }
+.subject-pills { display: flex; gap: 8px; padding-bottom: 4px; }
+.pill {
+ flex-shrink: 0; padding: 8px 16px; border-radius: 20px;
+ font-size: 13px; font-weight: 500; border: 1.5px solid var(--border);
+ background: var(--card); color: var(--text-secondary);
+ cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+.pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.pill:active { transform: scale(0.96); }
+
+/* ===== Question Card ===== */
+.question-card {
+ background: var(--card); border-radius: var(--radius); padding: 24px 20px;
+ margin-top: 16px; box-shadow: var(--shadow);
+ border: 1px solid var(--border);
+ animation: slideUp 0.35s cubic-bezier(.4,0,.2,1);
+}
+@keyframes slideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.q-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.q-badge {
+ font-size: 11px; font-weight: 600; padding: 3px 10px;
+ border-radius: 12px; background: var(--primary-bg); color: var(--primary);
+}
+.q-year { font-size: 11px; color: var(--text-muted); }
+.q-text { font-size: 16px; line-height: 1.8; color: var(--text); font-weight: 400; }
+
+/* ===== Term Highlight ===== */
+.term-hl {
+ background: linear-gradient(180deg, transparent 60%, rgba(108,92,231,0.15) 60%);
+ color: var(--primary-dark); font-weight: 500; cursor: pointer;
+ border-bottom: 1.5px dashed var(--primary-light);
+ transition: background 0.15s;
+}
+.term-hl:active { background: var(--primary-bg); }
+
+/* ===== Choices ===== */
+.choices { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.choice-btn {
+ width: 100%; padding: 14px 16px; border-radius: var(--radius-sm);
+ border: 1.5px solid var(--border); background: var(--card);
+ font-size: 15px; line-height: 1.6; color: var(--text);
+ cursor: pointer; transition: all 0.15s; text-align: left;
+ display: flex; align-items: flex-start; gap: 10px;
+}
+.choice-btn:active:not(:disabled) { transform: scale(0.98); }
+.choice-label {
+ flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+ background: var(--bg); display: flex; align-items: center; justify-content: center;
+ font-size: 13px; font-weight: 600; color: var(--text-secondary);
+}
+.choice-btn.correct { border-color: var(--success); background: var(--success-bg); }
+.choice-btn.correct .choice-label { background: var(--success); color: #fff; }
+.choice-btn.wrong { border-color: var(--danger); background: var(--danger-bg); }
+.choice-btn.wrong .choice-label { background: var(--danger); color: #fff; }
+.choice-btn:disabled { cursor: default; }
+
+/* ===== Explanation Panel ===== */
+.explain-panel {
+ margin-top: 12px; border-radius: var(--radius-sm); padding: 16px;
+ background: #FAFBFF; border: 1px solid var(--border);
+ display: none; animation: slideUp 0.3s ease;
+}
+.explain-panel.show { display: block; }
+.explain-label { font-size: 12px; font-weight: 600; color: var(--primary); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.explain-text { font-size: 14px; line-height: 1.8; color: var(--text); }
+
+/* ===== Term Popup (Modal Overlay) ===== */
+.term-popup-backdrop {
+ position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+ background: rgba(0,0,0,0.4); z-index: 200;
+ display: none; justify-content: center; align-items: center;
+}
+.term-popup-backdrop.show { display: flex; }
+.term-popup {
+ border-radius: var(--radius); padding: 20px;
+ background: var(--primary-bg); border: 1.5px solid var(--primary-light);
+ animation: slideUp 0.25s ease;
+ width: 90%; max-width: 480px; max-height: 70vh;
+ overflow-y: auto; -webkit-overflow-scrolling: touch;
+ box-shadow: var(--shadow-lg);
+}
+.term-popup-title { font-size: 14px; font-weight: 600; color: var(--primary-dark); margin-bottom: 6px; }
+.term-popup-def { font-size: 13px; line-height: 1.7; color: var(--text); margin-bottom: 10px; }
+.term-popup-example { font-size: 13px; line-height: 1.7; color: var(--text-secondary); padding-top: 10px; border-top: 1px dashed var(--primary-light); }
+.term-popup-example b { color: var(--primary-dark); }
+
+/* ===== Action Row ===== */
+.action-row { margin-top: 16px; display: flex; gap: 10px; }
+.btn-secondary {
+ flex: 1; padding: 13px 12px; border-radius: var(--radius-sm);
+ border: 1.5px solid var(--border); background: var(--card);
+ font-size: 14px; color: var(--text-secondary); cursor: pointer;
+ transition: all 0.15s; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-secondary:active { transform: scale(0.97); }
+.btn-primary {
+ flex: 1.5; padding: 13px 20px; border-radius: var(--radius-sm);
+ border: none; background: var(--primary); color: #fff;
+ font-size: 15px; font-weight: 600; cursor: pointer;
+ transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-primary:active { transform: scale(0.97); background: var(--primary-dark); }
+.btn-primary:disabled { opacity: 0.4; cursor: default; }
+
+/* ===== Result Card ===== */
+.result-card {
+ background: var(--card); border-radius: var(--radius); padding: 32px 24px;
+ margin-top: 16px; box-shadow: var(--shadow-lg); text-align: center;
+ display: none; animation: slideUp 0.4s ease;
+}
+.result-card.show { display: block; }
+.result-emoji { margin-bottom: 12px; display: flex; align-items: center; justify-content: center; }
+.result-emoji svg { width: 52px; height: 52px; }
+.result-score { font-size: 48px; font-weight: 700; color: var(--primary); }
+.result-total { font-size: 18px; color: var(--text-muted); margin-top: 4px; }
+.result-msg { font-size: 14px; color: var(--text-secondary); margin-top: 12px; }
+.stats-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 20px 0; }
+.stat-card { background: var(--bg); border-radius: var(--radius-sm); padding: 14px 8px; }
+.stat-val { font-size: 24px; font-weight: 700; color: var(--text); }
+.stat-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+/* ===== Home Screen ===== */
+.home-screen { padding-top: 24px; }
+.home-hero {
+ text-align: center; padding: 32px 16px; background: var(--card);
+ border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 20px;
+}
+.home-hero-icon { margin-bottom: 12px; display: flex; align-items: center; justify-content: center; }
+.home-hero-icon svg { width: 56px; height: 56px; color: var(--primary); }
+.home-hero h2 { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.home-hero p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+.home-stats { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-bottom: 20px; }
+.home-stat {
+ background: var(--card); border-radius: var(--radius-sm); padding: 16px;
+ box-shadow: var(--shadow); text-align: center;
+}
+.home-stat-val { font-size: 28px; font-weight: 700; color: var(--primary); }
+.home-stat-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.subject-grid { display: flex; flex-direction: column; gap: 10px; }
+.subject-card {
+ display: flex; align-items: center; gap: 14px; padding: 16px;
+ background: var(--card); border-radius: var(--radius-sm);
+ box-shadow: var(--shadow); cursor: pointer; transition: all 0.15s;
+ border: 1.5px solid transparent;
+}
+.subject-card:active { transform: scale(0.98); border-color: var(--primary-light); }
+.subject-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--primary-bg); }
+.subject-icon svg { width: 24px; height: 24px; color: var(--primary); }
+.subject-info { flex: 1; }
+.subject-name { font-size: 15px; font-weight: 600; color: var(--text); }
+.subject-count { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.subject-arrow { color: var(--text-muted); font-size: 18px; }
+
+/* ===== Bottom Nav ===== */
+.btm-nav {
+ position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+ background: var(--card); border-top: 1px solid var(--border);
+ display: flex; justify-content: center; padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+}
+.btm-nav-inner { display: flex; gap: 0; max-width: 520px; width: 100%; }
+.nav-item {
+ flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+ padding: 6px 0; cursor: pointer; color: var(--text-muted); transition: color 0.15s;
+ background: none; border: none; font-family: var(--font);
+}
+.nav-item.active { color: var(--primary); }
+.nav-item svg { width: 22px; height: 22px; }
+.nav-label { font-size: 10px; font-weight: 500; }
+
+/* ===== Loading ===== */
+.loading-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 80px 20px; }
+.spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { margin-top: 16px; font-size: 14px; color: var(--text-muted); }
+
+/* ===== Sync Modal ===== */
+.sync-overlay {
+ position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+ z-index: 1000; display: flex; align-items: center; justify-content: center;
+ padding: 20px; animation: fadeIn 0.2s;
+}
+@keyframes fadeIn { from { opacity: 0; } }
+.sync-modal {
+ background: var(--card); border-radius: var(--radius); padding: 24px;
+ max-width: 400px; width: 100%; max-height: 80vh; overflow-y: auto;
+ box-shadow: var(--shadow-lg);
+}
+.sync-modal h3 { font-size: 18px; font-weight: 700; margin-bottom: 16px; color: var(--text); }
+.sync-modal p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 12px; }
+.sync-btn {
+ width: 100%; padding: 14px; border-radius: var(--radius-sm);
+ font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.15s;
+ border: none; margin-bottom: 10px;
+}
+.sync-btn.primary { background: var(--primary); color: #fff; }
+.sync-btn.primary:active { background: var(--primary-dark); }
+.sync-btn.secondary { background: var(--bg); color: var(--primary); border: 1.5px solid var(--primary); }
+.sync-btn.secondary:active { background: var(--primary-bg); }
+.sync-btn.danger { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+.sync-textarea {
+ width: 100%; height: 100px; border-radius: var(--radius-sm);
+ border: 1.5px solid var(--border); padding: 12px; font-size: 12px;
+ font-family: monospace; resize: none; margin-bottom: 10px;
+}
+.sync-textarea:focus { border-color: var(--primary); outline: none; }
+.sync-status {
+ font-size: 12px; padding: 8px 12px; border-radius: 8px;
+ margin-bottom: 10px; text-align: center;
+}
+.sync-status.ok { background: var(--success-bg); color: var(--success); }
+.sync-status.err { background: var(--danger-bg); color: var(--danger); }
+
+/* ===== Misc ===== */
+.hidden { display: none !important; }
+@media (min-width: 600px) {
+ .choices { flex-direction: row; flex-wrap: wrap; }
+ .choice-btn { width: calc(50% - 5px); }
+}
+
+/* ===== Analysis Center ===== */
+.analysis-screen { padding: 20px 0 100px; }
+.analysis-header {
+  font-size: 18px; font-weight: 700; color: var(--text);
+  margin-bottom: 20px; padding-bottom: 12px;
+  border-bottom: 2px solid var(--primary-light);
+  letter-spacing: 0.5px;
+}
+.an-card {
+  background: var(--card); border-radius: var(--radius);
+  padding: 20px; margin-bottom: 16px;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+  animation: slideUp 0.35s cubic-bezier(.4,0,.2,1);
+}
+.an-card-title {
+  font-size: 12px; font-weight: 600; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px;
+}
+.an-big-num {
+  font-size: 40px; font-weight: 800;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.an-big-unit { font-size: 16px; font-weight: 500; color: var(--text-muted); margin-left: 4px; }
+.an-summary-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px;
+}
+.an-summary-item {
+  background: var(--bg); border-radius: var(--radius-sm); padding: 14px 8px; text-align: center;
+}
+.an-summary-val { font-size: 22px; font-weight: 700; color: var(--text); }
+.an-summary-label { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+/* Subject bars */
+.an-subj-row { margin-bottom: 14px; }
+.an-subj-meta {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 5px;
+}
+.an-subj-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.an-subj-pct { font-size: 13px; font-weight: 700; }
+.an-subj-pct.good { color: var(--success); }
+.an-subj-pct.warn { color: var(--warning); }
+.an-subj-pct.bad { color: var(--danger); }
+.an-bar-track {
+  height: 10px; background: var(--bg); border-radius: 5px; overflow: hidden;
+}
+.an-bar-fill {
+  height: 100%; border-radius: 5px;
+  transition: width 0.8s cubic-bezier(.4,0,.2,1);
+}
+.an-bar-fill.good { background: linear-gradient(90deg, var(--success), #55efc4); }
+.an-bar-fill.warn { background: linear-gradient(90deg, #f9ca24, var(--warning)); }
+.an-bar-fill.bad { background: linear-gradient(90deg, var(--danger), #fab1a0); }
+.an-subj-detail {
+  font-size: 11px; color: var(--text-muted); margin-top: 3px;
+}
+
+/* Pass badge */
+.an-pass-badge {
+  display: inline-block; padding: 4px 14px; border-radius: 20px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
+}
+.an-pass-badge.pass { background: var(--success-bg); color: var(--success); }
+.an-pass-badge.fail { background: var(--danger-bg); color: var(--danger); }
+
+/* Wrong list */
+.an-wrong-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px 0; border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: background 0.15s;
+}
+.an-wrong-item:last-child { border-bottom: none; }
+.an-wrong-item:active { background: var(--bg); border-radius: 8px; }
+.an-wrong-num {
+  flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--danger-bg); color: var(--danger);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+}
+.an-wrong-text {
+  flex: 1; font-size: 13px; line-height: 1.6; color: var(--text);
+  overflow: hidden; text-overflow: ellipsis;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.an-wrong-subj {
+  font-size: 11px; color: var(--text-muted); margin-top: 3px;
+}
+
+/* History chart (pure CSS) */
+.an-chart {
+  display: flex; align-items: flex-end; gap: 4px; height: 100px;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+}
+.an-chart-col {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.an-chart-bar {
+  width: 100%; min-height: 4px; border-radius: 4px 4px 0 0;
+  transition: height 0.5s cubic-bezier(.4,0,.2,1);
+}
+.an-chart-label { font-size: 9px; color: var(--text-muted); }
+
+/* Reset button */
+.an-reset-btn {
+  width: 100%; padding: 12px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--danger); background: transparent;
+  color: var(--danger); font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all 0.15s; margin-top: 8px;
+}
+.an-reset-btn:active { background: var(--danger-bg); }
+/* ===== Floating Chat ===== */
+.fab-chat-btn {
+  position: fixed; right: 20px; bottom: 85px; width: 56px; height: 56px;
+  background: var(--primary); color: #fff; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 12px rgba(9,132,227,0.4); cursor: pointer;
+  z-index: 1000; transition: transform 0.2s;
+}
+.fab-chat-btn:active { transform: scale(0.95); }
+.floating-chat-panel {
+  position: fixed; right: 16px; bottom: 145px; width: calc(100vw - 32px); max-width: 400px;
+  height: 260px; max-height: 40vh;
+  background: #fff; border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  display: none; flex-direction: column; z-index: 1000; overflow: hidden;
+  animation: slideUpChat 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.floating-chat-panel.show { display: flex; }
+/* 繝√Ε繝�ヨ繧ｪ繝ｼ繝舌�繝ｬ繧､ 螟悶ち繝��縺ｧ髢峨§繧狗畑 */
+.chat-overlay {
+  display: none; position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.15);
+}
+.chat-overlay.show { display: block; }
+@keyframes slideUpChat { from{ transform:translateY(20px); opacity:0; } to{ transform:translateY(0); opacity:1; } }
+.chat-header {
+  padding: 15px; background: var(--primary); color: #fff; font-weight: 700;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.chat-close-btn { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; }
+.chat-messages { flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 12px; background: var(--bg); }
+.msg { max-width: 85%; padding: 12px 16px; border-radius: 18px; font-size: 13px; line-height: 1.6; }
+.msg-ai { align-self: flex-start; background: #fff; color: var(--text); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+.msg-user { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
+.chat-input-area {
+  padding: 12px; background: #fff; border-top: 1px solid var(--border);
+  display: flex; gap: 8px;
+}
+.chat-input {
+  flex: 1; padding: 12px 16px; border-radius: 24px;
+  border: 1.5px solid var(--border); background: var(--bg);
+  font-size: 14px; outline: none; transition: border-color 0.2s;
+}
+.chat-input:focus { border-color: var(--primary); }
+.chat-send {
+  width: 44px; height: 44px; border-radius: 50%; background: var(--primary);
+  color: #fff; border: none; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: transform 0.15s;
+}
+.chat-send:active { transform: scale(0.9); }
+.chat-hint { font-size: 11px; color: var(--text-muted); text-align: center; margin-bottom: 15px; }
+</style><script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="config.js"></script>
+</head>
+<body>
+
+<div id="app">
+<!-- Header -->
+<div class="app-header" id="appHeader">
+ <div class="app-title" id="headerTitle">險ｺ譁ｭ螢ｫ繝槭せ繧ｿ繝ｼ</div>
+ <div class="app-counter" id="headerCounter"></div>
+</div>
+<div class="progress-wrap" id="progressWrap">
+ <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+</div>
+
+<!-- Home Screen -->
+<div id="homeScreen" class="home-screen">
+ <div class="home-hero">
+  <div class="home-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+  <h2>荳ｭ蟆丈ｼ∵･ｭ險ｺ譁ｭ螢ｫ 荳蝠丈ｸ遲�</h2>
+  <p>蜈ｨ7遘醍岼繝ｻ<span id="heroTotalQ">2,300</span>蝠剰ｶ��螳溯ｷｵ蝠城｡後→<br>蜈ｷ菴謎ｾ九〒蜷域�ｼ繧偵▽縺九ｂ縺�</p>
+ </div>
+ <div class="home-stats">
+  <div class="home-stat"><div class="home-stat-val" id="totalQ">0</div><div class="home-stat-label">蜿朱鹸蝠城｡梧焚</div></div>
+  <div class="home-stat"><div class="home-stat-val" id="totalSubj">7</div><div class="home-stat-label">遘醍岼謨ｰ</div></div>
+ </div>
+ <!-- AI縺翫☆縺吶ａ蟄ｦ鄙� -->
+ <div id="aiRecommendCard" style="margin-bottom:16px; padding:16px; background:linear-gradient(135deg,#F0EEFF,#E8F8F5); border-radius:16px; border:1.5px solid var(--primary-light); display:none;">
+  <div style="font-size:14px; font-weight:700; color:var(--primary-dark); margin-bottom:8px;">莉頑律縺ｮ縺翫☆縺吶ａ蟄ｦ鄙�</div>
+  <div id="aiRecommendText" style="font-size:13px; line-height:1.7; color:var(--text);"></div>
+ </div>
+
+ <div class="subject-grid" id="subjectGrid"></div>
+
+ <h2 style="font-size: 1.1rem; color: var(--pri); margin: 1.2rem 0 0.5rem; display: flex; align-items: center; gap: 8px;">
+   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"></path></svg>
+   蟷ｴ蠎ｦ蛻･ 驕主悉蝠上メ繝｣繝ｬ繝ｳ繧ｸ
+ </h2>
+ <div class="subject-grid" id="pastYearGrid"></div>
+</div>
+
+<!-- Quiz Screen -->
+<div id="quizScreen" class="hidden">
+ <div class="subject-scroll"><div class="subject-pills" id="subjectPills"></div></div>
+
+ <div class="question-card" id="questionCard">
+  <div class="q-meta">
+   <span class="q-badge" id="qBadge"></span>
+   <span class="q-year" id="qYear"></span>
+  </div>
+  <div class="q-text" id="qText"></div>
+ </div>
+
+ <div class="choices" id="choices"></div>
+
+ <div class="term-popup-backdrop" id="termPopupBackdrop" onclick="dismissTermPopup(event)">
+  <div class="term-popup" id="termPopup" onclick="event.stopPropagation()">
+   <div class="term-popup-title" id="termTitle"></div>
+   <div class="term-popup-def" id="termDef"></div>
+   <div class="term-popup-example" id="termExample"></div>
+  </div>
+ </div>
+
+ <div class="explain-panel" id="explainPanel">
+  <div class="explain-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>隗｣隱ｬ</div>
+  <div class="explain-text" id="explainText"></div>
+ </div>
+
+ <div class="action-row" id="actionRow">
+  <button class="btn-secondary" id="bookmarkBtn" onclick="toggleBookmark()">繝悶ャ繧ｯ繝槭�繧ｯ</button>
+  <button class="btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>谺｡縺ｮ蝠城｡�</button>
+ </div>
+
+ <div class="result-card" id="resultCard">
+  <div class="result-emoji" id="resultEmoji"></div>
+  <div class="result-score" id="resultScore"></div>
+  <div class="result-total" id="resultTotal"></div>
+  <div class="result-msg" id="resultMsg"></div>
+  <div class="stats-grid">
+   <div class="stat-card"><div class="stat-val" id="statCorrect">0</div><div class="stat-label">豁｣隗｣</div></div>
+   <div class="stat-card"><div class="stat-val" id="statWrong">0</div><div class="stat-label">荳肴ｭ｣隗｣</div></div>
+   <div class="stat-card"><div class="stat-val" id="statPct">0%</div><div class="stat-label">豁｣遲皮紫</div></div>
+  </div>
+  <div id="aiSessionReview" style="margin:16px 0; padding:14px; background:linear-gradient(135deg,#F0EEFF,#E8F8F5); border-radius:12px; border:1.5px solid var(--primary-light); font-size:13px; line-height:1.7; color:var(--text); min-height:40px;"></div>
+  <button class="btn-primary" onclick="continueNextSession()" style="width:100%;margin-bottom:10px">谺｡縺ｮ10蝠上∈ 竊�</button>
+  <button class="btn-secondary" onclick="goHome()" style="width:100%;margin-bottom:10px">繝帙�繝�縺ｫ謌ｻ繧�</button>
+  <button class="btn-secondary" onclick="restartQuiz()" style="width:100%">譛蛻昴°繧峨ｄ繧顔峩縺�</button>
+ </div>
+</div>
+
+
+  <!-- Analysis Screen -->
+  <div id="analysisScreen" class="analysis-screen hidden">
+    <div class="analysis-header">蜷域�ｼ繧｢繝峨ヰ繧､繧ｶ繝ｼ</div>
+
+    <!-- 蟄ｦ鄙偵し繝槭Μ繝ｼ -->
+    <div class="an-card" id="anOverviewCard">
+      <div class="an-card-title">蟄ｦ鄙偵し繝槭Μ繝ｼ</div>
+      <div class="an-summary-grid">
+        <div class="an-summary-item">
+          <div class="an-summary-val" id="anTotalAnswered">0</div>
+          <div class="an-summary-label">邱丞屓遲疲焚</div>
+        </div>
+        <div class="an-summary-item">
+          <div class="an-summary-val" id="anTotalCorrect">0</div>
+          <div class="an-summary-label">邱乗ｭ｣隗｣謨ｰ</div>
+        </div>
+        <div class="an-summary-item">
+          <div class="an-summary-val" id="anOverallPct">--%</div>
+          <div class="an-summary-label">邱丞粋豁｣遲皮紫</div>
+        </div>
+        <div class="an-summary-item">
+          <div class="an-summary-val" id="anContactRate">0%</div>
+          <div class="an-summary-label">蝠城｡梧磁隗ｦ邇�</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 遘醍岼蛻･蛻�梵 (雜ｳ蛻�ｊ繧｢繝ｩ繝ｼ繝井ｻ倥″) -->
+    <div class="an-card">
+      <div class="an-card-title">遘醍岼蛻･ 螳夂捩邇� <span style="font-size:11px;color:var(--text-muted);font-weight:400;">(襍､�晁ｶｳ蛻�ｊ繝ｪ繧ｹ繧ｯ)</span></div>
+      <div id="anSubjectBars"></div>
+    </div>
+
+    <!-- 繝ｬ繝ｼ繝繝ｼ繝√Ε繝ｼ繝� -->
+    <div class="an-card">
+      <div class="an-card-title">遏･隴倥ヰ繝ｩ繝ｳ繧ｹ 繝ｬ繝ｼ繝繝ｼ</div>
+      <div style="width:100%;max-width:300px;margin:0 auto;"><canvas id="radarChart"></canvas></div>
+    </div>
+
+    <!-- 闍ｦ謇句撫鬘� TOP5 -->
+    <div class="an-card">
+      <div class="an-card-title">闍ｦ謇句撫鬘� TOP5�郁ｦ∝ｼｷ蛹厄ｼ�</div>
+      <div id="anWeakList"></div>
+    </div>
+
+    <!-- AI蛻�梵繝ｪ繝昴�繝� -->
+    <div class="an-card" style="border:2px solid var(--primary);">
+      <div class="an-card-title" style="color:var(--primary)">�､� AI蟄ｦ鄙定ｨｺ譁ｭ繝ｬ繝昴�繝�</div>
+      <div id="aiReportContent" style="font-size:13px;color:var(--text);line-height:1.8;min-height:60px;">
+        <div style="color:var(--text-muted)">縲悟�譫舌☆繧九阪�繧ｿ繝ｳ繧呈款縺吶→縲；emini 2.5 Flash縺後≠縺ｪ縺溘�蟄ｦ鄙偵ョ繝ｼ繧ｿ繧定ｧ｣隱ｬ縺励∪縺吶�</div>
+      </div>
+      <button class="btn-primary" id="aiAnalyzeBtn" onclick="runAIAnalysis()" style="width:100%;margin-top:12px;">�､� AI縺悟ｭｦ鄙偵ョ繝ｼ繧ｿ繧貞�譫舌☆繧�</button>
+    </div>
+
+    <!-- 髢馴＆縺医◆蝠城｡� -->
+    <div class="an-card">
+      <div class="an-card-title">髢馴＆縺�Μ繧ｹ繝茨ｼ�<span id="anWrongCount">0</span>莉ｶ��</div>
+      <div id="anWrongList"></div>
+    </div>
+
+    <!-- 繝ｪ繧ｻ繝�ヨ -->
+    <div class="an-card">
+      <div class="an-card-title">繝��繧ｿ邂｡逅�</div>
+      <button class="an-reset-btn" onclick="resetAnalysis()">蟄ｦ鄙貞ｱ･豁ｴ繧偵Μ繧ｻ繝�ヨ</button>
+    </div>
+  </div>
+
+  <!-- Chat Overlay (click outside to close) -->
+  <div id="chatOverlay" class="chat-overlay" onclick="toggleChat()"></div>
+  <!-- Floating Chat -->
+  <div class="fab-chat-btn" onclick="toggleChat()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:28px;height:28px;"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+  </div>
+  <div id="floatingChatPanel" class="floating-chat-panel">
+    <div class="chat-header">
+      <span>�､� AI險ｺ譁ｭ螢ｫ繧ｳ繝ｳ繧ｵ繝ｫ</span>
+      <button class="chat-close-btn" onclick="toggleChat()">&times;</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg msg-ai">AI繧ｳ繝ｳ繧ｵ繝ｫ襍ｷ蜍募ｮ御ｺ�ｼ；emini 2.5 Flash縺御ｸｭ蟆丈ｼ∵･ｭ險ｺ譁ｭ螢ｫ蜷域�ｼ縺ｮ荳馴摩繧ｳ繝ｼ繝√→縺励※蠕�ｩ滉ｸｭ縺ｧ縺吶ら畑隱槭�諢丞袖縲∬ｩｦ鬨薙〒縺ｮ蜃ｺ鬘後ヱ繧ｿ繝ｼ繝ｳ縲∬ｨ俶�豕輔↑縺ｩ菴輔〒繧り◇縺�※縺上□縺輔＞��</div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chatInput" placeholder="萓�: 迢ｬ蜊�遖∵ｭ｢豕輔↓縺､縺�※" onkeypress="if(event.key==='Enter') sendChatMessage()" style="flex:1; border:1px solid var(--border); border-radius:20px; padding:8px 16px; font-size:14px; outline:none;">
+      <button class="chat-send" onclick="sendChatMessage()" style="background:var(--primary); border:none; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; cursor:pointer;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:18px;height:18px;"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Screen -->
+<div id="loadingScreen" class="loading-screen">
+ <div class="spinner"></div>
+ <div class="loading-text">蝠城｡後ョ繝ｼ繧ｿ繧定ｪｭ縺ｿ霎ｼ縺ｿ荳ｭ...</div>
+</div>
+</div>
+
+<!-- Bottom Nav -->
+<div class="btm-nav">
+<div class="btm-nav-inner">
+ <button class="nav-item active" id="navHome" onclick="goHome()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+  <span class="nav-label">繝帙�繝�</span>
+ </button>
+ <button class="nav-item" id="navQuiz" onclick="startAll()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+  <span class="nav-label">蜈ｨ遘醍岼</span>
+ </button>
+ <button class="nav-item" id="navBookmark" onclick="startBookmarked()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+  <span class="nav-label">繝悶ャ繧ｯ繝槭�繧ｯ</span>
+ </button>
+ <button class="nav-item" id="navWrong" onclick="startWrongOnly()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+  <span class="nav-label">蠕ｩ鄙�</span>
+ </button>
+ <button class="nav-item" id="navAnalysis" onclick="showAnalysis()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+  <span class="nav-label">蛻�梵</span>
+ </button>
+  <!-- 繧ｳ繝ｳ繧ｵ繝ｫ繝懊ち繝ｳ縺ｯ繝輔Ο繝ｼ繝�ぅ繝ｳ繧ｰ�亥承荳具ｼ峨↓遘ｻ蜍輔＠縺ｾ縺励◆ -->
+ <button class="nav-item" id="navSync" onclick="showSyncModal()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+  <span class="nav-label">蜷梧悄</span>
+ </button>
+</div>
+</div>
+
+<script>
+// ===== State =====
+let allQuestions = [];
+let filteredQ = [];
+let concreteExamples = [];
+let idx = 0, score = 0, answered = false, currentQ = null;
+let currentSubject = "蜈ｨ遘醍岼";
+let bookmarks = JSON.parse(localStorage.getItem('sme_bookmarks2') || '[]');
+let wrongList = JSON.parse(localStorage.getItem('sme_wrong2') || '[]');
+let stats = JSON.parse(localStorage.getItem('sme_stats') || '{}');
+let currentScreen = 'home';
+let radarChartInstance = null;
+
+function updateStats(qId, isCorrect) {
+  if (!stats[qId]) stats[qId] = { attempts: 0, corrects: 0, lastAt: null };
+  stats[qId].attempts++;
+  if (isCorrect) stats[qId].corrects++;
+  stats[qId].lastAt = new Date().toISOString();
+  localStorage.setItem('sme_stats', JSON.stringify(stats));
+}
+
+// ===== Gemini API (Key Rotation) =====
+let geminiKeyIdx = 0;
+
+const SME_SYSTEM_PROMPT = `縺ゅ↑縺溘�縲御ｸｭ蟆丈ｼ∵･ｭ險ｺ譁ｭ螢ｫ繧ｳ繝ｼ繝√阪〒縺吶ゆｻ･荳九�繝ｫ繝ｼ繝ｫ繧貞ｿ�★螳医▲縺ｦ縺上□縺輔＞縲�
+
+繝ｫ繝ｼ繝ｫ:
+1. 蝗樒ｭ斐�蠢�★縲御ｸｭ蟆丈ｼ∵･ｭ險ｺ譁ｭ螢ｫ隨ｬ1谺｡隧ｦ鬨薙阪�蜷域�ｼ縺ｫ逶ｴ邨舌☆繧句�螳ｹ縺ｫ髯仙ｮ壹☆繧九�
+2. 7遘醍岼�井ｼ∵･ｭ邨悟霧逅�ｫ悶�雋｡蜍吶�莨夊ｨ医�驕句霧邂｡逅��邨梧ｸ亥ｭｦ繝ｻ邨悟霧豕募漁繝ｻ邨悟霧諠��ｱ繧ｷ繧ｹ繝�Β繝ｻ荳ｭ蟆丈ｼ∵･ｭ謾ｿ遲厄ｼ峨�遽�峇蜀�〒蝗樒ｭ斐☆繧九�
+3. 隧ｦ鬨薙→蜈ｨ縺城未菫ゅ↑縺�ｳｪ蝠擾ｼ亥､ｩ豌励∵侭逅�√せ繝昴�繝�ｭ会ｼ峨�縲瑚ｩｦ鬨鍋ｯ�峇螟悶�縺溘ａ縺顔ｭ斐∴縺ｧ縺阪∪縺帙ｓ縲阪→莨昴∴繧九�
+4. 逕ｨ隱櫁ｧ｣隱ｬ譎ゅ�蠢�★縲瑚ｩｦ鬨薙〒縺ｮ蜃ｺ鬘後ヱ繧ｿ繝ｼ繝ｳ縲阪ｒ豺ｻ縺医ｋ縲�
+5. 蝗樒ｭ斐�邁｡貎斐°縺､證苓ｨ倥＠繧�☆縺�ｽ｢蠑上〒縲る聞縺吶℃繧句�ｴ蜷医�邂�擅譖ｸ縺阪↓縺吶ｋ縲�
+6. 蠢�ｦ√↓蠢懊§縺ｦ縲瑚ｨ俶�豕包ｼ郁ｪ槫曹蜷医ｏ縺帙�繧ｹ繝医�繝ｪ繝ｼ蛹厄ｼ峨阪ｒ豺ｻ縺医ｋ縲Ａ;
+
+async function callGemini(userPrompt, systemPrompt = SME_SYSTEM_PROMPT) {
+  const MAX_RETRIES = GEMINI_KEYS.length;
+  for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
+    const key = GEMINI_KEYS[geminiKeyIdx % GEMINI_KEYS.length];
+    geminiKeyIdx++;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${key}`;
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: 'user', parts: [{ text: userPrompt }] }]
+        })
+      });
+      if (!res.ok) {
+        const err = await res.json();
+        const msg = err?.error?.message || '';
+        if (msg.includes('quota') || msg.includes('RESOURCE_EXHAUSTED')) continue;
+        throw new Error(msg);
+      }
+      const data = await res.json();
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || '蝗樒ｭ斐ｒ蜿門ｾ励〒縺阪∪縺帙ｓ縺ｧ縺励◆縲�';
+    } catch(e) {
+      if (attempt === MAX_RETRIES - 1) throw e;
+    }
+  }
+  throw new Error('蜈ｨ縺ｦ縺ｮAPI繧ｭ繝ｼ縺ｮ繧ｯ繧ｩ繝ｼ繧ｿ縺瑚ｶ�℃縺輔ｌ縺ｾ縺励◆縲ゅ＠縺ｰ繧峨￥縺励※縺九ｉ縺願ｩｦ縺励※縺上async function initApp() {
+  document.getElementById('loadingScreen').classList.remove('hidden');
+  const loadingMsg = document.querySelector("#loadingScreen p");
+  
+  const files = [
+    'q_01_mgmt.json', 'q_02_finance.json', 'q_03_ops.json', 
+    'q_04_econ.json', 'q_05_legal.json', 'q_06_it.json', 'q_07_policy.json',
+    'examples.json'
+  ];
+  
+  allQuestions = [...samplePastExams];
+  concreteExamples = [];
+  
+  for (const file of files) {
+    if (loadingMsg) loadingMsg.textContent = `繝��繧ｿ隱ｭ縺ｿ霎ｼ縺ｿ荳ｭ: ${file}...`;
+    try {
+      const resp = await fetch(file);
+      if (!resp.ok) throw new Error(`Fetch failed: ${file}`);
+      const data = await resp.json();
+      if (file === 'examples.json') {
+        concreteExamples = data;
+      } else {
+        allQuestions.push(...data);
+      }
+    } catch (e) {
+      console.error(e);
+      if (window.location.protocol === 'file:') {
+        if (loadingMsg) loadingMsg.innerHTML = '<span style="color:var(--danger)">縲仙宛髯舌お繝ｩ繝ｼ縲代Ο繝ｼ繧ｫ繝ｫ繝輔ぃ繧､繝ｫ縺ｨ縺励※髢九＞縺ｦ縺�ｋ縺溘ａ縲√ョ繝ｼ繧ｿ繧定ｪｭ縺ｿ霎ｼ繧√∪縺帙ｓ縲�<br>GitHub Pages縺ｫ繧｢繝��繝ｭ繝ｼ繝峨☆繧九°縲√Ο繝ｼ繧ｫ繝ｫ繧ｵ繝ｼ繝舌�繧剃ｽｿ逕ｨ縺励※縺上□縺輔＞縲�</span>';
+        return;
+      }
+    }
+  }
+
+  // Load custom data from localStorage (imported from other AIs)
+  try {
+    const custom = JSON.parse(localStorage.getItem('sme_custom_data') || '{"questions":[],"examples":[]}');
+    custom.questions.forEach((q, i) => {
+      if (!q.id) q.id = 'custom_' + i;
+      if (!allQuestions.some(eq => eq.id === q.id || eq.text === q.text)) {
+        allQuestions.push(q);
+      }
+    });
+    custom.examples.forEach(e => {
+      if (!concreteExamples.some(ce => ce.term === e.term)) {
+        concreteExamples.push(e);
+      }
+    });
+  } catch(e) {}
+
+  // Normalize subject names (merging variations)
+  allQuestions.forEach(q => {
+    if (q.subject.includes("雋｡蜍�")) q.subject = "雋｡蜍吶�莨夊ｨ�";
+    if (q.subject.includes("驕句霧")) q.subject = "驕句霧邂｡逅�";
+    if (q.subject.includes("謾ｿ遲�") || q.subject.includes("荳ｭ蟆�")) q.subject = "荳ｭ蟆丈ｼ∵･ｭ謾ｿ遲�";
+    if (q.subject.includes("諠��ｱ") || q.subject.includes("IT")) q.subject = "邨悟霧諠��ｱ繧ｷ繧ｹ繝�Β";
+    if (q.subject.includes("豕募漁")) q.subject = "邨悟霧豕募漁";
+  });
+
+  const total = allQuestions.length;
+  document.getElementById('loadingScreen').classList.add('hidden');
+  document.getElementById('totalQ').textContent = total.toLocaleString();
+  const heroCnt = document.getElementById('heroTotalQ');
+  if (heroCnt) heroCnt.textContent = total.toLocaleString();
+  
+  renderHome();
+}
+※縲∵怙繧る←蛻�↑繧ゅ�縺ｯ縺ｩ繧後°縲�",
+      "choices": [
+        "1莠ｺ縺ｮ驛ｨ荳九�縲∵ｷｷ荵ｱ繧帝∩縺代ｋ縺溘ａ縺ｫ蠢�★1莠ｺ縺ｮ荳雁昇縺九ｉ縺ｮ縺ｿ蜻ｽ莉､繧貞女縺代↑縺代ｌ縺ｰ縺ｪ繧峨↑縺�→縺�≧蜴溷援縲�",
+        "讓ｩ髯舌�螟ｧ縺阪＆縺ｨ縲√◎繧後↓莨ｴ縺�ｲｬ莉ｻ縺ｮ驥阪＆縺ｯ蟶ｸ縺ｫ遲峨＠縺上↑縺代ｌ縺ｰ縺ｪ繧峨↑縺�→縺�≧蜴溷援縲�",
+        "譌･蟶ｸ縺ｮ螳壼梛讌ｭ蜍吶�驛ｨ荳九↓蟋碑ｭｲ縺励∫ｮ｡逅���萓句､也噪縺ｪ諢乗晄ｱｺ螳壹↓蟆ょｿｵ縺吶∋縺阪〒縺ゅｋ縺ｨ縺�≧蜴溷援縲�",
+        "1莠ｺ縺ｮ邂｡逅��′逶ｴ謗･縺九▽蜉ｹ譫懃噪縺ｫ邂｡逅��逶｣逹｣縺ｧ縺阪ｋ驛ｨ荳九�謨ｰ縺ｫ縺ｯ髯千阜縺後≠繧九→縺�≧蜴溷援縲�"
+      ],
+      "correct": 3,
+      "why": "豁｣隗｣縺ｯ縲�1莠ｺ縺ｮ邂｡逅��′逶ｴ謗･縺九▽蜉ｹ譫懃噪縺ｫ邂｡逅��逶｣逹｣縺ｧ縺阪ｋ驛ｨ荳九�謨ｰ縺ｫ縺ｯ髯千阜縺後≠繧九→縺�≧蜴溷援縲ゅ阪〒縺吶�n\n縲占ｧ｣隱ｬ縲曾n邨ｱ蛻ｶ遽�峇縺ｮ蜴溷援�医せ繝代Φ繝ｻ繧ｪ繝悶�繧ｳ繝ｳ繝医Ο繝ｼ繝ｫ�峨→縺ｯ縲�1莠ｺ縺ｮ荳雁昇縺檎峩謗･逶ｮ驟阪ｊ繝ｻ謖�ｰ弱〒縺阪ｋ驛ｨ荳九�莠ｺ謨ｰ縺ｫ縺ｯ髯千阜�井ｸ闊ｬ逧�↓謨ｰ莠ｺ縲懷香謨ｰ莠ｺ遞句ｺｦ�峨′縺ゅｋ縺ｨ縺�≧繝ｫ繝ｼ繝ｫ縺ｧ縺吶ゅ％縺ｮ遽�峇繧定ｶ�∴繧九→邂｡逅�憾豕√′謔ｪ蛹悶☆繧九◆繧√∫ｵ�ｹ斐�髫主ｱ､�医ヴ繝ｩ繝溘ャ繝会ｼ峨ｒ蠅励ｄ縺吝次蝗�縺ｫ繧ゅ↑繧翫∪縺吶�n\n縲蝉ｻ悶�蜴溷援縺ｮ隗｣隱ｬ縲曾n繝ｻ驕ｸ謚櫁い1縺ｯ縲悟多莉､荳蜈�喧縺ｮ蜴溷援縲阪〒縺吶�n繝ｻ驕ｸ謚櫁い2縺ｯ縲梧ｨｩ髯舌→雋ｬ莉ｻ縺ｮ遲我ｾ｡蜴溷援縲阪〒縺吶�n繝ｻ驕ｸ謚櫁い3縺ｯ縲御ｾ句､悶�蜴溷援�域ｨｩ髯仙ｧ碑ｭｲ縺ｮ蜴溷援�峨阪〒縺吶�",
+      "terms": {
+        "邨ｱ蛻ｶ遽�峇縺ｮ蜴溷援�医せ繝代Φ繝ｻ繧ｪ繝悶�繧ｳ繝ｳ繝医Ο繝ｼ繝ｫ��": {"def": "1莠ｺ縺ｮ荳雁昇縺檎峩謗･邂｡逅�〒縺阪ｋ驛ｨ荳九�謨ｰ縺ｫ縺ｯ髯千阜縺後≠繧九→縺�≧蜴溷援縲�", "metaphor": "蟄ｦ譬｡縺ｮ蜈育函縺�1繧ｯ繝ｩ繧ｹ40莠ｺ繧偵�縺ｨ繧翫〒蜈ｨ蜩｡謇句字縺上し繝昴�繝医☆繧九�縺ｯ辟｡逅�′縺ゅｋ縺ｮ縺ｨ蜷後§縲�", "case": ""},
+        "蜻ｽ莉､荳蜈�喧縺ｮ蜴溷援": {"def": "1莠ｺ縺ｮ驛ｨ荳九�1莠ｺ縺ｮ荳雁昇縺九ｉ縺ｮ縺ｿ謖�､ｺ繧貞女縺代ｋ縺ｹ縺阪→縺�≧蜴溷援縲�", "metaphor": "2莠ｺ縺ｮ荳雁昇縺九ｉ縲悟承縺ｫ陦後￠縲阪悟ｷｦ縺ｫ陦後￠縲阪→蜷梧凾縺ｫ險繧上ｌ縺溘ｉ驛ｨ荳九′繝代ル繝�け縺ｫ縺ｪ繧九�繧帝亟縺舌Ν繝ｼ繝ｫ縲�", "case": ""},
+        "萓句､悶�蜴溷援": {"def": "譌･蟶ｸ讌ｭ蜍吶�驛ｨ荳九↓莉ｻ縺帙∽ｸ雁昇縺ｯ驥崎ｦ√↑萓句､匁･ｭ蜍吶↓蟆ょｿｵ縺吶ｋ蜴溷援縲�", "metaphor": "", "case": ""}
+      }
+    },
+    {
+      "id": "R5_keiei_003",
+      "subject": "莨∵･ｭ邨悟霧逅�ｫ�",
+      "section": "繝槭�繧ｱ繝�ぅ繝ｳ繧ｰ隲�",
+      "year": "莉､蜥�5蟷ｴ蠎ｦ",
+      "text": "陬ｽ蜩√Λ繧､繝輔し繧､繧ｯ繝ｫ��LC�峨↓縺翫￠繧九悟ｰ主�譛溘阪�繝槭�繧ｱ繝�ぅ繝ｳ繧ｰ謌ｦ逡･縺ｫ髢｢縺吶ｋ險倩ｿｰ縺ｨ縺励※縲∵怙繧る←蛻�↑繧ゅ�縺ｯ縺ｩ繧後°縲�",
+      "choices": [
+        "遶ｶ莠峨′豼蛹悶☆繧九◆繧√∽ｻ也､ｾ陬ｽ蜩√→縺ｮ譏守｢ｺ縺ｪ蟾ｮ蛻･蛹悶ｄ繝悶Λ繝ｳ繝峨�繝ｭ繧､繝､繝ｫ繝�ぅ縺ｮ遒ｺ遶九′譛蜆ｪ蜈医�隱ｲ鬘後→縺ｪ繧九�",
+        "陬ｽ蜩√�隱咲衍蠎ｦ縺御ｽ弱￥螢ｲ荳翫′邱ｩ繧�°縺ｧ縺ゅｋ縺溘ａ縲�擠譁ｰ逧�↑豸郁ｲｻ閠�ｼ医う繝弱�繝ｼ繧ｿ繝ｼ�峨∈縺ｮ蝠楢貯豢ｻ蜍輔ｄ隱咲衍蠎ｦ蜷台ｸ翫′驥崎ｦ√→縺ｪ繧九�",
+        "螢ｲ荳翫ｂ蛻ｩ逶翫ｂ貂帛ｰ代↓霆｢縺倥ｋ縺溘ａ縲∵彫騾繧呈､懆ｨ弱☆繧九°縲√≠繧九＞縺ｯ蟆第焚縺ｮ繝九ャ繝√↑鬘ｧ螳｢螻､縺ｫ邨槭ｊ霎ｼ繧薙〒雋ｻ逕ｨ繧呈椛蛻ｶ縺吶ｋ縲�",
+        "蟶ょ�ｴ蜈ｨ菴薙′諤･諡｡螟ｧ縺励∵眠隕丞盾蜈･莨∵･ｭ縺梧ｬ｡縲�→迴ｾ繧後ｋ縺溘ａ縲∝ｸょ�ｴ繧ｷ繧ｧ繧｢繧呈怙螟ｧ蛹悶☆繧九◆繧√�豬�壹メ繝｣繝阪Ν縺ｮ諡｡螟ｧ縺梧ｱゅａ繧峨ｌ繧九�"
+      ],
+      "correct": 1,
+      "why": "豁｣隗｣縺ｯ縲瑚｣ｽ蜩√�隱咲衍蠎ｦ縺御ｽ弱￥螢ｲ荳翫′邱ｩ繧�°縺ｧ縺ゅｋ縺溘ａ縲�擠譁ｰ逧�↑豸郁ｲｻ閠�ｼ医う繝弱�繝ｼ繧ｿ繝ｼ�峨∈縺ｮ蝠楢貯豢ｻ蜍輔ｄ隱咲衍蠎ｦ蜷台ｸ翫′驥崎ｦ√→縺ｪ繧九ゅ阪〒縺吶�n\n縲占ｧ｣隱ｬ縲曾n陬ｽ蜩√Λ繧､繝輔し繧､繧ｯ繝ｫ縺ｯ縲悟ｰ主�譛溪�謌宣聞譛溪�謌千�譛溪�陦ｰ騾譛溘阪�4谿ｵ髫弱ｒ縺溘←繧翫∪縺吶�n蟆主�譛溘�縺ｾ縺�荳悶�荳ｭ縺ｫ遏･繧峨ｌ縺ｦ縺�↑縺�◆繧√√∪縺壹�縲梧眠縺励＞繝｢繝主･ｽ縺阪�螻､�医う繝弱�繝ｼ繧ｿ繝ｼ�峨阪↓遏･縺｣縺ｦ繧ゅｉ縺�∬ｩｦ縺励↓雋ｷ縺｣縺ｦ繧ゅｉ縺�ｺ�相繝ｻ螳｣莨昴′譛驥崎ｦ∬ｪｲ鬘後〒縺吶�n\n縲蝉ｻ悶�驕ｸ謚櫁い縺瑚｡ｨ縺呎凾譛溘曾n繝ｻ驕ｸ謚櫁い1縺ｯ縲梧�辭滓悄�域�髟ｷ縺梧ｭ｢縺ｾ繧翫√ヱ繧､縺ｮ螂ｪ縺�粋縺�↓縺ｪ繧区凾譛滂ｼ峨阪〒縺吶�n繝ｻ驕ｸ謚櫁い3縺ｯ縲瑚｡ｰ騾譛滂ｼ亥ｸょ�ｴ縺檎ｸｮ蟆上＠縺ｦ縺�￥譎よ悄�峨阪〒縺吶�n繝ｻ驕ｸ謚櫁い4縺ｯ縲梧�髟ｷ譛滂ｼ亥｣ｲ荳翫′諤･諡｡螟ｧ縺励√Λ繧､繝舌Ν縺悟｢励∴繧区凾譛滂ｼ峨阪〒縺吶�",
+      "terms": {
+        "陬ｽ蜩√Λ繧､繝輔し繧､繧ｯ繝ｫ (PLC)": {"def": "陬ｽ蜩√′蟶ょ�ｴ縺ｫ謚募�縺輔ｌ縺ｦ縺九ｉ蟋ｿ繧呈ｶ医☆縺ｾ縺ｧ縺ｮ逕滓ｶｯ繧偵√悟ｰ主�譛溘�謌宣聞譛溘�謌千�譛溘�陦ｰ騾譛溘阪�4谿ｵ髫弱↓蛻�￠縺溘Δ繝�Ν縲�", "metaphor": "莠ｺ髢薙�縲瑚ｵ､縺｡繧�ｓ竊定凶閠��螟ｧ莠ｺ竊偵♀蟷ｴ蟇�ｊ縲阪�繧医≧縺ｪ繧ゅ�縲よ凾譛溘↓繧医▲縺ｦ蠢�ｦ√↑繧ｵ繝昴�繝茨ｼ域姶逡･�峨′螟峨ｏ繧九�", "case": ""},
+        "繧､繝弱�繝ｼ繧ｿ繝ｼ�磯擠譁ｰ閠�ｼ�": {"def": "譁ｰ縺励＞繧ゅ�縺悟ｸょ�ｴ縺ｫ蜃ｺ縺溘→縺阪↓縲∵怙繧よ掠縺城｣帙�縺､縺丞ｱ､�亥�菴薙�邏�2.5%�峨�", "metaphor": "隱ｰ繧よ戟縺｣縺ｦ縺�↑縺�怙譁ｰ縺ｮ繧ｬ繧ｸ繧ｧ繝�ヨ繧偵∫匱螢ｲ譌･縺ｮ譛昴°繧我ｸｦ繧薙〒雋ｷ縺�ｈ縺�↑莠ｺ縺溘■縲�", "case": ""}
+      }
+    },
+    {
+      "id": "past_sample_002",
+      "subject": "雋｡蜍吶�莨夊ｨ�",
+      "section": "邂｡逅�ｼ夊ｨ茨ｼ�VP蛻�梵��",
+      "year": "莉､蜥�4蟷ｴ蠎ｦ",
+      "text": "縺ゅｋ陬ｽ蜩√�雋ｩ螢ｲ蜊倅ｾ｡縺�10,000蜀�∝､牙虚雋ｻ邇�′60��∝崋螳夊ｲｻ縺�2,000荳��縺ｧ縺ゅｋ縺ｨ縺吶ｋ縲ゅ％縺ｮ縺ｨ縺阪∫岼讓吝霧讌ｭ蛻ｩ逶翫→縺励※400荳��繧帝＃謌舌☆繧九◆繧√↓蠢�ｦ√↑逶ｮ讓吝｣ｲ荳企ｫ倥→縺励※縲∵怙繧る←蛻�↑繧ゅ�縺ｯ縺ｩ繧後°縲�",
+      "choices": [
+        "4,000荳��",
+        "5,000荳��",
+        "6,000荳��",
+        "8,000荳��"
+      ],
+      "correct": 2,
+      "why": "逶ｮ讓吝茜逶翫ｒ驕疲�縺吶ｋ縺溘ａ縺ｮ螢ｲ荳企ｫ倥�險育ｮ怜撫鬘後〒縺吶�n\n縲占ｨ育ｮ怜ｼ上曾n繝ｻ螟牙虚雋ｻ邇�′60%縺ｪ縺ｮ縺ｧ縲�剞逡悟茜逶顔紫縺ｯ縲�1 - 0.6 = 0.4 (40%)縲阪→縺ｪ繧翫∪縺吶�n繝ｻ逶ｮ讓吝霧讌ｭ蛻ｩ逶翫ｒ驕疲�縺吶ｋ縺溘ａ縺ｮ螢ｲ荳企ｫ� = (蝗ｺ螳夊ｲｻ + 逶ｮ讓吝茜逶�) ﾃｷ 髯千阜蛻ｩ逶顔紫\n\n縲仙ｽ薙※縺ｯ繧√曾n(2,000荳�� + 400荳��) ﾃｷ 0.4 = 2,400荳�� ﾃｷ 0.4 = 6,000荳��\n縺励◆縺後▲縺ｦ縲�6,000荳��縺梧ｭ｣隗｣縺ｧ縺吶�",
+      "terms": {
+        "螟牙虚雋ｻ邇�": {"def": "螢ｲ荳企ｫ倥↓蟇ｾ縺吶ｋ螟牙虚雋ｻ縺ｮ蜑ｲ蜷医る剞逡悟茜逶顔紫縺ｨ縺ｯ縲悟､牙虚雋ｻ邇� �� 髯千阜蛻ｩ逶顔紫 �� 1縲阪�髢｢菫ゅ↓縺ゅｋ縲�", "metaphor": "", "case": ""},
+        "髯千阜蛻ｩ逶顔紫": {"def": "螢ｲ荳企ｫ倥↓蟇ｾ縺吶ｋ髯千阜蛻ｩ逶奇ｼ亥｣ｲ荳企ｫ� 竏� 螟牙虚雋ｻ�峨�蜑ｲ蜷医ょ崋螳夊ｲｻ繧貞屓蜿弱＠縲∝茜逶翫ｒ逕溘∩蜃ｺ縺吝鴨縺ｮ貅先ｳ峨→縺ｪ繧九�", "metaphor": "", "case": ""},
+        "謳咲寢蛻�ｲ千せ螢ｲ荳企ｫ�": {"def": "蛻ｩ逶翫′縺｡繧�≧縺ｩ繧ｼ繝ｭ縺ｫ縺ｪ繧句｣ｲ荳企ｫ倥りｨ育ｮ怜ｼ上�縲悟崋螳夊ｲｻ ﾃｷ 髯千阜蛻ｩ逶顔紫縲阪〒豎ゅａ繧峨ｌ繧九�", "metaphor": "", "case": ""}
+      }
+    }
+  ];
+  allQuestions.push(...samplePastExams);
+  concreteExamples = EMBEDDED_EXAMPLES;
+
+  // Load custom data from localStorage (imported from other AIs)
+  try {
+    const custom = JSON.parse(localStorage.getItem('sme_custom_data') || '{"questions":[],"examples":[]}');
+    custom.questions.forEach((q, i) => {
+      if (!q.id) q.id = 'custom_' + i;
+      if (!allQuestions.some(eq => eq.id === q.id || eq.text === q.text)) {
+        allQuestions.push(q);
+      }
+    });
+    custom.examples.forEach(e => {
+      if (!concreteExamples.some(ce => ce.term === e.term)) {
+        concreteExamples.push(e);
+      }
+    });
+  } catch(e) {}
+
+  // Normalize subject names (merging variations)
+  allQuestions.forEach(q => {
+    if (q.subject.includes("雋｡蜍�")) q.subject = "雋｡蜍吶�莨夊ｨ�";
+    if (q.subject.includes("驕句霧")) q.subject = "驕句霧邂｡逅�";
+    if (q.subject.includes("謾ｿ遲�") || q.subject.includes("荳ｭ蟆�")) q.subject = "荳ｭ蟆丈ｼ∵･ｭ謾ｿ遲�";
+    if (q.subject.includes("諠��ｱ") || q.subject.includes("IT")) q.subject = "邨悟霧諠��ｱ繧ｷ繧ｹ繝�Β";
+    if (q.subject.includes("豕募漁")) q.subject = "邨悟霧豕募漁";
+  });
+
+  const total = allQuestions.length;
+  document.getElementById('loadingScreen').classList.add('hidden');
+  document.getElementById('totalQ').textContent = total.toLocaleString();
+  const heroCnt = document.getElementById('heroTotalQ');
+  if (heroCnt) heroCnt.textContent = total.toLocaleString();
+  
+  renderHome();
+}
+
+// ===== Home =====
+function renderHome() {
+ currentScreen = 'home';
+ document.getElementById('homeScreen').classList.remove('hidden');
+ document.getElementById('quizScreen').classList.add('hidden');
+  const a = document.getElementById('analysisScreen'); if(a) a.classList.add('hidden');
+  // chatScreen縺ｯ繝輔Ο繝ｼ繝�ぅ繝ｳ繧ｰUI縺ｫ遘ｻ陦梧ｸ医∩
+ document.getElementById('progressWrap').style.display = 'none';
+ document.getElementById('headerTitle').textContent = ' 險ｺ譁ｭ螢ｫ繝槭せ繧ｿ繝ｼ';
+ document.getElementById('headerCounter').textContent = '';
+ setActiveNav('navHome');
+
+ const subjects = [...new Set(allQuestions.map(q =>q.subject))];
+ const grid = document.getElementById('subjectGrid');
+ grid.innerHTML = '';
+ // "蜈ｨ遘醍岼"繧ｫ繝ｼ繝�
+ const allCard = createSubjectCard(svgIcon('<circle cx="12" cy="12" r="10"/><path d="M16 8l-4 4-4-4"/>'), '蜈ｨ遘醍岼繝√Ε繝ｬ繝ｳ繧ｸ', `${allQuestions.length}蝠汁, () =>startQuiz('蜈ｨ遘醍岼'));
+ grid.appendChild(allCard);
+
+ subjects.forEach(s =>{
+  const count = allQuestions.filter(q =>q.subject === s).length;
+  const icon = subjectIcons[s] || '';
+  grid.appendChild(createSubjectCard(icon, s, `${count}蝠汁, () =>startQuiz(s)));
+ });
+
+ // 驕主悉蝠上き繝ｼ繝峨�謠冗判
+ const pastGrid = document.getElementById('pastYearGrid');
+ if (pastGrid) {
+  pastGrid.innerHTML = '';
+  // year繝励Ο繝代ユ繧｣繧呈戟縺｡縲√悟ｹｴ蠎ｦ縲阪ｄ縲悟ｹｴ縲阪′蜷ｫ縺ｾ繧後※縺�ｋ繝ｦ繝九�繧ｯ縺ｪ蟷ｴ繧貞叙蠕玲歓蜃ｺ
+  const pastYears = [...new Set(allQuestions.map(q => q.year).filter(y => y && (y.includes('蟷ｴ蠎ｦ') || y.includes('蟷ｴ'))))];
+  
+  // 譁�ｭ怜�縺ｮ髯埼��た繝ｼ繝茨ｼ井ｾ�: 莉､蜥�5蟷ｴ蠎ｦ -> 莉､蜥�4蟷ｴ蠎ｦ��
+  pastYears.sort().reverse();
+  
+  pastYears.forEach(y => {
+   const count = allQuestions.filter(q => q.year === y).length;
+   const pIcon = svgIcon('<path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>');
+   pastGrid.appendChild(createSubjectCard(pIcon, y, `${count}蝠汁, () => startPastExam(y)));
+  });
+ }
+
+ showDailyRecommend();
+}
+
+function createSubjectCard(icon, name, count, onClick) {
+ const div = document.createElement('div');
+ div.className = 'subject-card';
+ div.innerHTML = `
+ <div class="subject-icon">${icon}</div>
+ <div class="subject-info"><div class="subject-name">${name}</div><div class="subject-count">${count}</div></div>
+ <div class="subject-arrow">窶ｺ</div>`;
+ div.onclick = onClick;
+ return div;
+}
+
+// ===== Quiz Start =====
+// ===== 繧ｹ繝槭�繝亥�鬘鯉ｼ嘖tats縺ｫ蝓ｺ縺･縺丞━蜈亥ｺｦ繧ｽ繝ｼ繝� =====
+function smartSort(questions) {
+  const now = Date.now();
+  return [...questions].sort((a, b) => {
+    const sa = stats[a.id] || { attempts: 0, corrects: 0, lastAt: null };
+    const sb = stats[b.id] || { attempts: 0, corrects: 0, lastAt: null };
+
+    // 繧ｹ繧ｳ繧｢險育ｮ暦ｼ亥､ｧ縺阪＞縺ｻ縺ｩ蜆ｪ蜈茨ｼ�
+    function priority(s) {
+      // 譛ｪ謖第姶縺ｯ譛蜆ｪ蜈�
+      if (s.attempts === 0) return 1000 + Math.random() * 100;
+
+      const accuracy = s.corrects / s.attempts; // 豁｣隗｣邇� 0縲�1
+      const hoursSinceLast = s.lastAt ? (now - new Date(s.lastAt).getTime()) / 3600000 : 9999;
+
+      // 髢馴＆縺医◆蝠城｡鯉ｼ域ｭ｣隗｣邇�ｽ弱＞�会ｼ晞ｫ伜━蜈�
+      // 譛霑題ｧ｣縺�◆蝠城｡鯉ｼ昜ｽ主━蜈茨ｼ磯俣髫斐ｒ遨ｺ縺代ｋ��
+      // 豁｣隗｣邇�ｫ倥＞蝠城｡鯉ｼ昜ｽ主━蜈茨ｼ医〒繧よ凾縲��縺呻ｼ�
+      let score = 0;
+      score += (1 - accuracy) * 600;          // 豁｣隗｣邇�0%縺ｪ繧�+600縲�100%縺ｪ繧�+0
+      score += Math.min(hoursSinceLast, 48) * 3; // 譛螟ｧ48譎る俣蛻�刈邂暦ｼ域怙霑題ｧ｣縺�◆繧ゅ�縺ｯ荳九′繧具ｼ�
+      score += Math.random() * 80;             // 繝ｩ繝ｳ繝繝�隕∫ｴ�縺ｧ繝舌Μ繧ｨ繝ｼ繧ｷ繝ｧ繝ｳ
+      return score;
+    }
+
+    return priority(sb) - priority(sa);
+  });
+}
+
+const SESSION_SIZE = 10;
+let currentPool = []; // 繧ｻ繝�す繝ｧ繝ｳ髢薙〒菫晄戟縺吶ｋ繝励�繝ｫ
+
+function startQuiz(subject) {
+ currentSubject = subject;
+ let pool;
+ if (subject === '蜈ｨ遘醍岼') {
+  pool = [...allQuestions];
+ } else {
+  pool = allQuestions.filter(q => q.subject === subject);
+ }
+ currentPool = smartSort(pool);
+ filteredQ = currentPool.slice(0, SESSION_SIZE);
+ idx = 0; score = 0;
+ showQuizScreen();
+ showQuestion();
+}
+
+function startPastExam(year) {
+ currentSubject = year;
+ currentPool = smartSort(allQuestions.filter(q => q.year === year));
+ filteredQ = currentPool.slice(0, SESSION_SIZE);
+ idx = 0; score = 0;
+ showQuizScreen();
+ showQuestion();
+}
+
+function startAll() { startQuiz('蜈ｨ遘醍岼'); }
+
+function startBookmarked() {
+ const pool = smartSort(allQuestions.filter(q =>bookmarks.includes(q.id)));
+ if (pool.length === 0) { alert('繝悶ャ繧ｯ繝槭�繧ｯ縺輔ｌ縺溷撫鬘後′縺ゅｊ縺ｾ縺帙ｓ'); return; }
+ currentPool = pool;
+ filteredQ = currentPool.slice(0, SESSION_SIZE);
+ idx = 0; score = 0; currentSubject = '繝悶ャ繧ｯ繝槭�繧ｯ';
+ showQuizScreen();
+ showQuestion();
+}
+
+function startWrongOnly() {
+ const pool = smartSort(allQuestions.filter(q =>wrongList.includes(q.id)));
+ if (pool.length === 0) { alert('蠕ｩ鄙貞ｯｾ雎｡縺ｮ蝠城｡後′縺ゅｊ縺ｾ縺帙ｓ縲�n縺ｾ縺壹�蝠城｡後ｒ隗｣縺�※縺ｿ縺ｾ縺励ｇ縺�ｼ�'); return; }
+ currentPool = pool;
+ filteredQ = currentPool.slice(0, SESSION_SIZE);
+ idx = 0; score = 0; currentSubject = '蠕ｩ鄙偵Δ繝ｼ繝�';
+ showQuizScreen();
+ showQuestion();
+}
+
+function continueNextSession() {
+ // currentPool縺九ｉ谺｡縺ｮ10蝠擾ｼ�martSort縺ｧ蜀埼∈螳夲ｼ�
+ currentPool = smartSort(currentPool);
+ filteredQ = currentPool.slice(0, SESSION_SIZE);
+ idx = 0; score = 0;
+ document.getElementById('resultCard').classList.remove('show');
+ showQuizScreen();
+ showQuestion();
+}
+
+function showQuizScreen() {
+ currentScreen = 'quiz';
+ document.getElementById('homeScreen').classList.add('hidden');
+ document.getElementById('quizScreen').classList.remove('hidden');
+ document.getElementById('progressWrap').style.display = '';
+ document.getElementById('resultCard').classList.remove('show');
+  const a = document.getElementById('analysisScreen'); if(a) a.classList.add('hidden');
+ document.getElementById('questionCard').style.display = '';
+ document.getElementById('choices').style.display = '';
+ document.getElementById('actionRow').style.display = '';
+ setActiveNav('navQuiz');
+ renderPills();
+}
+
+function renderPills() {
+ const subjects = ['蜈ｨ遘醍岼', ...new Set(allQuestions.map(q =>q.subject))];
+ const el = document.getElementById('subjectPills');
+ el.innerHTML = subjects.map(s =>
+  `<button class="pill ${s===currentSubject?'active':''}" onclick="startQuiz('${s}')">${s}</button>`
+ ).join('');
+}
+
+// ===== Question Display =====
+function showQuestion() {
+ window.scrollTo({top: 0, behavior: 'smooth'}); // 閾ｪ蜍輔ヨ繝��繧ｹ繧ｯ繝ｭ繝ｼ繝ｫ
+ if (idx >= filteredQ.length) { showResult(); return; }
+ currentQ = filteredQ[idx];
+ answered = false;
+
+ // Header
+ document.getElementById('headerTitle').textContent = currentSubject === '蜈ｨ遘醍岼' ? '蜈ｨ遘醍岼繝√Ε繝ｬ繝ｳ繧ｸ' : currentSubject;
+ document.getElementById('headerCounter').textContent = `${idx+1} / ${filteredQ.length}`;
+ document.getElementById('progressFill').style.width = `${((idx+1)/filteredQ.length)*100}%`;
+
+ // Meta
+ document.getElementById('qBadge').textContent = currentQ.section || currentQ.subject;
+ document.getElementById('qYear').textContent = currentQ.year || '';
+
+ // Question text with term highlights (enriched terms applied after choices are built)
+ document.getElementById('qText').innerHTML = highlightTerms(currentQ.text, currentQ.terms);
+
+ // Build enriched terms: merge question terms + choices matched in concreteExamples
+ const enrichedTerms = Object.assign({}, currentQ.terms || {});
+ currentQ.choices.forEach(c => {
+  const ct = c.replace(/[��(].*[��)]/g, '').trim();
+  if (enrichedTerms[c] || enrichedTerms[ct]) return;
+  const ex = concreteExamples.find(e =>
+   e.term === ct || e.term === c || c.includes(e.term) || e.term.includes(ct) ||
+   (e.aliases && e.aliases.some(a => a === c || a === ct || c.includes(a)))
+  );
+  if (ex) enrichedTerms[c] = ex.oneliner || '';
+ });
+ currentQ._enrichedTerms = enrichedTerms;
+
+ // Choices
+ const labels = ['A','B','C','D','E'];
+ let choicesHtml = currentQ.choices.map((c, i) =>
+  `<button class="choice-btn" onclick="selectChoice(${i})">
+  <span class="choice-label">${labels[i]}</span>
+  <span>${c.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</span>
+ </button>`
+ ).join('');
+ choicesHtml += `<button class="choice-btn skip-btn" onclick="skipQuestion()" style="margin-top:15px; border-color:#ccc; background:#f9f9f9;">
+  <span class="choice-label" style="background:#ccc; color:#fff">��</span>
+  <span style="color:#666">繧上°繧峨↑縺�ｼ郁ｧ｣隱ｬ繧定ｦ九※繧ｹ繧ｭ繝����</span>
+ </button>`;
+ document.getElementById('choices').innerHTML = choicesHtml;
+
+ // Reset panels
+ document.getElementById('termPopupBackdrop').classList.remove('show');
+ document.getElementById('explainPanel').classList.remove('show');
+ document.getElementById('nextBtn').disabled = true;
+
+ // Bookmark state
+ document.getElementById('bookmarkBtn').textContent = bookmarks.includes(currentQ.id) ? '笘� 菫晏ｭ俶ｸ医∩' : '笘� 繝悶ャ繧ｯ繝槭�繧ｯ';
+
+ // Ensure quiz elements visible
+ document.getElementById('questionCard').style.display = '';
+ document.getElementById('choices').style.display = '';
+ document.getElementById('actionRow').style.display = '';
+ document.getElementById('resultCard').classList.remove('show');
+  const a = document.getElementById('analysisScreen'); if(a) a.classList.add('hidden');
+}
+
+function highlightTerms(text, terms) {
+  // Convert **bold** markdown to <b> tags
+  text = text.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  if (!terms) return text;
+  Object.keys(terms).forEach(term =>{
+    text = text.replace(new RegExp(`縲�${term}縲疏, 'g'), term);
+    const escapedTerm = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(`(?<!<[^>]*)(${escapedTerm})`, 'g');
+    text = text.replace(regex, `<span class="term-hl" onclick="showTermPopup('${term.replace(/'/g,"\\'")}')">$1</span>`);
+  });
+  return text;
+}
+
+// ===== Term Popup =====
+function showTermPopup(term) {
+ const popup = document.getElementById('termPopup');
+ document.getElementById('termTitle').textContent = ' ' + term;
+
+ // Get definition: first from enrichedTerms, then from concrete examples
+ let def = '';
+ const et = currentQ._enrichedTerms || currentQ.terms || {};
+ if (et[term]) {
+  const val = et[term];
+  def = (typeof val === 'object') ? val.def || '' : val;
+ }
+ if (!def) {
+  const t = term.replace(/[��(].*[��)]/g, '').trim();
+  const ex = concreteExamples.find(e =>
+   e.term === t || e.term === term || term.includes(e.term) || e.term.includes(t) ||
+   (e.aliases && e.aliases.some(a => a === term || a === t || term.includes(a)))
+  );
+  if (ex) def = ex.oneliner || '';
+ }
+ document.getElementById('termDef').innerHTML = def.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+
+ // 蜈ｷ菴謎ｾ九ヰ繧､繝悶Ν縺九ｉ繝槭ャ繝√Φ繧ｰ縺励※陦ｨ遉ｺ��liases蟇ｾ蠢懶ｼ�
+ const t = term.replace(/[��(].*[��)]/g, '').trim();
+ const example = concreteExamples.find(e =>{
+  // aliases驟榊�縺後≠繧句�ｴ蜷医�縺昴ｌ縺ｧ繝槭ャ繝�
+  if (e.aliases && e.aliases.length >0) {
+   return e.aliases.some(a =>a === term || a === t || term.includes(a) || a.includes(t));
+  }
+  return e.term === t || e.term === term || term.includes(e.term) || e.term.includes(t);
+ });
+
+ if (example) {
+  let html = '';
+  if (example.oneliner) html += `<b>荳險縺ｧ險縺�→��</b><br>${example.oneliner.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}<br><br>`;
+  if (example.metaphor) html += `<b>霄ｫ霑代↑豈泌湊</b><br>${example.metaphor.replace(/\n/g, '<br>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}<br><br>`;
+  if (example.case) html += `<b>荳ｭ蟆丈ｼ∵･ｭ縺ｮ莠倶ｾ�</b><br>${example.case.replace(/\n/g, '<br>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}`;
+  document.getElementById('termExample').innerHTML = html;
+ } else {
+  document.getElementById('termExample').innerHTML = '<b>繝偵Φ繝�</b>�壼屓遲泌ｾ後↓陦ｨ遉ｺ縺輔ｌ繧玖ｧ｣隱ｬ縺ｧ隧ｳ縺励￥遒ｺ隱阪〒縺阪∪縺吶�';
+ }
+
+ document.getElementById('termPopupBackdrop').classList.add('show');
+}
+
+function dismissTermPopup(event) {
+ document.getElementById('termPopupBackdrop').classList.remove('show');
+}
+
+// ===== Answer =====
+function selectChoice(i) {
+ if (answered) return;
+ answered = true;
+
+ const btns = document.querySelectorAll('.choice-btn');
+ btns.forEach((b, idx) =>{
+  b.disabled = true;
+  if (idx === currentQ.correct) b.classList.add('correct');
+  else if (idx === i && i !== currentQ.correct) b.classList.add('wrong');
+  if (b.classList.contains('skip-btn')) b.style.opacity = '0.5';
+ });
+
+ const isCorrect = (i === currentQ.correct);
+ if (isCorrect) {
+  score++;
+  wrongList = wrongList.filter(x =>x !== currentQ.id);
+ } else {
+  if (!wrongList.includes(currentQ.id)) wrongList.push(currentQ.id);
+ }
+ localStorage.setItem('sme_wrong2', JSON.stringify(wrongList));
+ updateStats(currentQ.id, isCorrect);
+
+ showExplanation();
+}
+
+function skipQuestion() {
+ if (answered) return;
+ answered = true;
+
+ const btns = document.querySelectorAll('.choice-btn');
+ btns.forEach((b, idx) =>{
+  b.disabled = true;
+  if (idx === currentQ.correct) b.classList.add('correct');
+  if (b.classList.contains('skip-btn')) {
+   b.classList.add('wrong');
+   b.style.background = '#ffe5e5';
+  }
+ });
+
+ if (!wrongList.includes(currentQ.id)) wrongList.push(currentQ.id);
+ localStorage.setItem('sme_wrong2', JSON.stringify(wrongList));
+ updateStats(currentQ.id, false);
+
+ showExplanation();
+}
+
+function showExplanation() {
+ // Show explanation
+ if (currentQ.why) {
+  const et = currentQ._enrichedTerms || currentQ.terms;
+  document.getElementById('explainText').innerHTML = highlightTerms(currentQ.why, et);
+
+  // === NEW: 髢｢騾｣逕ｨ隱槭�蜈ｷ菴謎ｾ九ｒ縺吶∋縺ｦ隗｣隱ｬ縺ｮ荳九↓螻暮幕陦ｨ遉ｺ ===
+  let examplesHtml = '';
+  if (et) {
+   Object.keys(et).forEach(term =>{
+    const t = term.replace(/[��(].*[��)]/g, '').trim();
+    const example = concreteExamples.find(e =>{
+     if (e.aliases && e.aliases.length >0) {
+      return e.aliases.some(a =>a === term || a === t || term.includes(a) || a.includes(t));
+     }
+     return e.term === t || e.term === term || term.includes(e.term) || e.term.includes(t);
+    });
+    
+    if (example) {
+     examplesHtml += `
+     <div style="margin-top:20px; padding-top:16px; border-top:1.5px dashed var(--primary-light);">
+      <div style="font-size:15px; font-weight:700; color:var(--primary-dark); margin-bottom:10px;">
+         ${example.term} 縺ｮ蜈ｷ菴謎ｾ�
+      </div>
+      <div style="font-size:13px; line-height:1.7; color:var(--text); margin-bottom:12px; background:#fff; padding:10px; border-radius:8px;">
+       <b style="color:var(--primary);">荳險縺ｧ險縺�→��</b><br>${example.oneliner}
+      </div>
+      ${example.metaphor ? `<div style="font-size:13px; line-height:1.7; color:var(--text); margin-bottom:12px; background:#fff; padding:10px; border-radius:8px;"><b style="color:#00B894;">霄ｫ霑代↑豈泌湊</b><br>${example.metaphor.replace(/\n/g, '<br>')}</div>` : ''}
+      ${example.case ? `<div style="font-size:13px; line-height:1.7; color:var(--text-secondary); background:#fff; padding:10px; border-radius:8px;"><b style="color:#E17055;">荳ｭ蟆丈ｼ∵･ｭ縺ｮ莠倶ｾ�</b><br>${example.case.replace(/\n/g, '<br>')}</div>` : ''}
+     </div>`;
+    }
+   });
+  }
+  
+  let detailContainer = document.getElementById('explainDetail');
+  if (!detailContainer) {
+   detailContainer = document.createElement('div');
+   detailContainer.id = 'explainDetail';
+   document.getElementById('explainPanel').appendChild(detailContainer);
+  }
+  detailContainer.innerHTML = examplesHtml;
+
+  // 髢馴＆縺医◆蝣ｴ蜷茨ｼ哂I縺ｫ豺ｱ謗倥ｊ繝懊ち繝ｳ繧定ｿｽ蜉�
+  let aiFollowUp = document.getElementById('aiFollowUp');
+  if (!aiFollowUp) {
+    aiFollowUp = document.createElement('div');
+    aiFollowUp.id = 'aiFollowUp';
+    document.getElementById('explainPanel').appendChild(aiFollowUp);
+  }
+  const wasWrong = wrongList.includes(currentQ.id);
+  if (wasWrong) {
+    aiFollowUp.innerHTML = `
+    <div style="margin-top:16px; padding:14px; background:linear-gradient(135deg,#F0EEFF,#E8F8F5); border-radius:12px; border:1.5px solid var(--primary-light);">
+      <div style="font-size:13px; font-weight:700; color:var(--primary-dark); margin-bottom:8px;">荳肴ｭ｣隗｣ 窶� AI縺後ヵ繧ｩ繝ｭ繝ｼ縺励∪縺�</div>
+      <button onclick="askAIAboutCurrentQ()" style="width:100%; padding:10px; background:var(--primary); color:#fff; border:none; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">
+        縺薙�蝠城｡後ｒ繧ゅ▲縺ｨ隧ｳ縺励￥AI縺ｫ閨槭￥
+      </button>
+      <div id="aiFollowUpResult" style="margin-top:10px; font-size:13px; line-height:1.7; color:var(--text);"></div>
+    </div>`;
+  } else {
+    aiFollowUp.innerHTML = '';
+  }
+
+  document.getElementById('explainPanel').classList.add('show');
+ }
+
+ document.getElementById('nextBtn').disabled = false;
+
+ // 縲瑚ｧ｣隱ｬ縲阪Λ繝吶Ν縺悟ｮ悟�縺ｫ隕九∴繧九ｈ縺�↓繧ｹ繧ｯ繝ｭ繝ｼ繝ｫ�医�繝�ム繝ｼ鬮倥＆蛻�ｒ閠����
+ setTimeout(() => {
+  const panel = document.getElementById('explainPanel');
+  if (panel && panel.classList.contains('show')) {
+   const headerH = document.getElementById('appHeader')?.offsetHeight || 60;
+   const top = panel.getBoundingClientRect().top + window.scrollY - headerH - 8;
+   window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }
+ }, 200);
+}
+
+function nextQuestion() {
+  idx++;
+  showQuestion();
+  // iOS Safari 蜷ｫ繧√◆遒ｺ螳溘↑繝医ャ繝励∈謌ｻ縺暦ｼ郁､�焚謇区ｮｵ繧帝｣謇難ｼ�
+  const scrollToTop = () => {
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    const app = document.getElementById('app');
+    if (app) app.scrollTop = 0;
+  };
+  scrollToTop();
+  requestAnimationFrame(scrollToTop);
+  setTimeout(scrollToTop, 50);
+  setTimeout(scrollToTop, 150);
+}
+
+// ===== Bookmark =====
+function toggleBookmark() {
+ if (bookmarks.includes(currentQ.id)) {
+  bookmarks = bookmarks.filter(x =>x !== currentQ.id);
+  document.getElementById('bookmarkBtn').textContent = '笘� 繝悶ャ繧ｯ繝槭�繧ｯ';
+ } else {
+  bookmarks.push(currentQ.id);
+  document.getElementById('bookmarkBtn').textContent = '笘� 菫晏ｭ俶ｸ医∩';
+ }
+ localStorage.setItem('sme_bookmarks2', JSON.stringify(bookmarks));
+}
+
+// ===== Result =====
+function showResult() {
+ document.getElementById('questionCard').style.display = 'none';
+ document.getElementById('choices').style.display = 'none';
+ document.getElementById('actionRow').style.display = 'none';
+ document.getElementById('termPopupBackdrop').classList.remove('show');
+ document.getElementById('explainPanel').classList.remove('show');
+
+ const total = filteredQ.length;
+ const pct = Math.round((score/total)*100);
+
+ let iconHtml = '', msg = '縺吶�繧峨＠縺�ｼ∝ｮ檎挑縺ｧ縺呻ｼ�';
+ const goldIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="#F1C40F" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>`;
+ const silverIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="#BDC3C7" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>`;
+ const bronzeIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="#E67E22" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
+
+ if (pct >= 80) { iconHtml = goldIcon; }
+ else if (pct >= 60) { iconHtml = silverIcon; msg = '縺昴�隱ｿ蟄舌〒縺呻ｼ∫岼讓吶∪縺ｧ縺ゅ→蟆代＠��'; }
+ else { iconHtml = bronzeIcon; msg = '蠕ｩ鄙偵Δ繝ｼ繝峨〒闍ｦ謇九ｒ蜈区恪縺励∪縺励ｇ縺�ｼ�'; }
+
+ document.getElementById('resultEmoji').innerHTML = iconHtml;
+ document.getElementById('resultScore').textContent = `${pct}%`;
+ document.getElementById('resultTotal').textContent = `/ ${total} 蝠乗ｭ｣隗｣`;
+ document.getElementById('resultMsg').textContent = msg;
+ document.getElementById('statCorrect').textContent = score;
+ document.getElementById('statWrong').textContent = total - score;
+ document.getElementById('statPct').textContent = pct + '%';
+ document.getElementById('resultCard').classList.add('show');
+
+ // 螻･豁ｴ繧剃ｿ晏ｭ�
+ let hist = JSON.parse(localStorage.getItem('sme_history') || '[]');
+ hist.push({
+  date: new Date().toISOString().slice(0,10),
+  ts: Date.now(),
+  subject: currentSubject,
+  total: total,
+  correct: score
+ });
+ localStorage.setItem('sme_history', JSON.stringify(hist));
+
+ // AI繧ｻ繝�す繝ｧ繝ｳ繝ｬ繝薙Η繝ｼ繧定�蜍募ｮ溯｡�
+ showAISessionReview();
+}
+
+function restartQuiz() { startQuiz(currentSubject); }
+
+// ===== AI繝輔か繝ｭ繝ｼ繧｢繝�� =====
+async function askAIAboutCurrentQ() {
+  const resultDiv = document.getElementById('aiFollowUpResult');
+  if (!resultDiv || !currentQ) return;
+  resultDiv.innerHTML = '<span style="color:#999">AI縺瑚�∴縺ｦ縺�∪縺�...</span>';
+
+  const st = stats[currentQ.id] || { attempts:0, corrects:0 };
+  const prompt = `蜿鈴ｨ鍋函縺後％縺ｮ蝠城｡後ｒ髢馴＆縺医∪縺励◆縲ゅｏ縺九ｊ繧�☆縺乗蕗縺医※縺上□縺輔＞縲�
+
+縲仙撫鬘後�${currentQ.text}
+縲宣∈謚櫁い縲�${currentQ.choices.map((c,i)=>`${['A','B','C','D'][i]}. ${c}`).join(' / ')}
+縲先ｭ｣隗｣縲�${['A','B','C','D'][currentQ.correct]}. ${currentQ.choices[currentQ.correct]}
+縲千ｧ醍岼縲�${currentQ.subject} / ${currentQ.section || ''}
+縲舌％縺ｮ蝠城｡後�謌千ｸｾ縲�${st.attempts}蝗樊倦謌ｦ繝ｻ${st.corrects}蝗樊ｭ｣隗｣
+
+莉･荳九ｒ蜷ｫ繧√※蝗樒ｭ斐＠縺ｦ縺上□縺輔＞�亥粋險�200蟄礼ｨ句ｺｦ縺ｧ邁｡貎斐↓�会ｼ�
+1. 縺ｪ縺懈ｭ｣隗｣縺後◎縺�↑繧九�縺具ｼ域悽雉ｪ繧剃ｸ險縺ｧ��
+2. 髢馴＆縺医ｄ縺吶＞繝昴う繝ｳ繝医�縺ｲ縺｣縺九￠
+3. 隕壹∴繧九◆繧√�險俶�豕包ｼ郁ｪ槫曹蜷医ｏ縺帙ｄ繧ｹ繝医�繝ｪ繝ｼ��
+4. 譛ｬ隧ｦ鬨薙〒鬘樣｡後′蜃ｺ縺溘ｉ縺ｩ縺�ｦ句�縺代ｋ縺義;
+
+  try {
+    const result = await callGemini(prompt);
+    resultDiv.innerHTML = result.replace(/\n/g, '<br>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  } catch(e) {
+    resultDiv.innerHTML = `<span style="color:#e74c3c">繧ｨ繝ｩ繝ｼ: ${e.message}</span>`;
+  }
+}
+
+// ===== 繧ｻ繝�す繝ｧ繝ｳ邨ゆｺ�凾AI繧｢繝峨ヰ繧､繧ｹ =====
+async function showAISessionReview() {
+  const reviewDiv = document.getElementById('aiSessionReview');
+  if (!reviewDiv) return;
+  reviewDiv.innerHTML = '<span style="color:#999">AI縺後そ繝�す繝ｧ繝ｳ繧貞�譫蝉ｸｭ...</span>';
+
+  const wrongInSession = filteredQ.filter(q => wrongList.includes(q.id));
+  const wrongSummary = wrongInSession.slice(0,5).map(q =>
+    `繝ｻ${q.subject}縲�${q.text.substring(0,30)}...縲港
+  ).join('\n');
+
+  const total = filteredQ.length;
+  const pct = Math.round((score/total)*100);
+
+  const prompt = `荳ｭ蟆丈ｼ∵･ｭ險ｺ譁ｭ螢ｫ縺ｮ蟄ｦ鄙偵そ繝�す繝ｧ繝ｳ縺檎ｵゆｺ�＠縺ｾ縺励◆縲らｵ先棡繧貞�譫舌＠縺ｦ縺上□縺輔＞縲�
+
+縲蝉ｻ雁屓縺ｮ邨先棡縲�${score}/${total}蝠乗ｭ｣隗｣��${pct}%��
+縲千ｧ醍岼縲�${currentSubject}
+縲宣俣驕輔∴縺溷撫鬘後�
+${wrongSummary || '縺ｪ縺暦ｼ亥�蝠乗ｭ｣隗｣��ｼ�'}
+
+莉･荳九ｒ150蟄礼ｨ句ｺｦ縺ｧ邁｡貎斐↓繧｢繝峨ヰ繧､繧ｹ縺励※縺上□縺輔＞��
+1. 莉雁屓縺ｮ邨先棡縺ｮ隧穂ｾ｡�亥粋譬ｼ蝓ｺ貅�60%縺ｨ縺ｮ豈碑ｼ�ｼ�
+2. 髢馴＆縺医◆蝠城｡後�蛯ｾ蜷大�譫�
+3. 谺｡縺ｫ繧�ｋ縺ｹ縺阪％縺ｨ�亥�菴鍋噪縺ｫ1縺､縺�縺托ｼ荏;
+
+  try {
+    const result = await callGemini(prompt);
+    reviewDiv.innerHTML = result.replace(/\n/g, '<br>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  } catch(e) {
+    reviewDiv.innerHTML = `<span style="color:#e74c3c">繧ｨ繝ｩ繝ｼ: ${e.message}</span>`;
+  }
+}
+
+// ===== Chat Logic =====
+function toggleChat() {
+  const panel = document.getElementById('floatingChatPanel');
+  const overlay = document.getElementById('chatOverlay');
+  const isOpen = panel.classList.contains('show');
+  panel.classList.toggle('show');
+  overlay.classList.toggle('show');
+  if (!isOpen) {
+    // 髢九＞縺溘→縺阪↓蜈･蜉帶ｬ�↓繝輔か繝ｼ繧ｫ繧ｹ
+    setTimeout(() => document.getElementById('chatInput')?.focus(), 300);
+  }
+}
+
+function sendChatMessage() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+
+  appendChatMessage('user', text);
+  input.value = '';
+
+  const ctxText = currentQ ? `�井ｻ願ｧ｣縺�※縺�ｋ蝠城｡�: ${currentQ.subject} / ${currentQ.text.substring(0,40)}...�荏 : '';
+  const aiMsg = appendChatMessage('ai', '<span style="color:#999">�､� Gemini 縺瑚�∴縺ｦ縺�∪縺�...</span>');
+
+  callGemini(text + ctxText)
+    .then(response => {
+      aiMsg.innerHTML = response.replace(/\n/g, '<br>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+      document.getElementById('chatMessages').scrollTop = 9999;
+    })
+    .catch(() => {
+      aiMsg.innerHTML = findBestResponse(text) + '<br><small style="color:#e74c3c">窶ｻ AI繧ｨ繝ｩ繝ｼ縺ｮ縺溘ａ繝ｭ繝ｼ繧ｫ繝ｫ霎樊嶌縺ｧ蝗樒ｭ�</small>';
+    });
+}
+
+function appendChatMessage(sender, text) {
+  const box = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = `msg msg-${sender}`;
+  div.innerHTML = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+  return div;
+}
+
+function findBestResponse(query) {
+  // 1. 螳悟�荳閾ｴ繝ｻ驛ｨ蛻�ｸ閾ｴ縺ｮ逕ｨ隱槭ｒ讀懃ｴ｢
+  const term = concreteExamples.find(e => 
+    query.includes(e.term) || 
+    (e.aliases && e.aliases.some(a => query.includes(a)))
+  );
+  
+  if (term) {
+    let res = `縲�<b>${term.term}</b>縲阪↓縺､縺�※縺ｧ縺吶�縲りｨｺ譁ｭ螢ｫ隧ｦ鬨薙↓縺翫￠繧矩㍾隕√�繧､繝ｳ繝医ｒ縺ｾ縺ｨ繧√∪縺励◆縲�<br><br>`;
+    res += `<b>讎りｦ�:</b> ${term.oneliner}<br><br>`;
+    res += `<b>萓九∴隧ｱ:</b> ${term.metaphor.replace(/\n/g, '<br>')}<br><br>`;
+    res += `<b>螳溷漁莠倶ｾ�:</b> ${term.case.replace(/\n/g, '<br>')}`;
+    return res;
+  }
+  
+  // 2. 蝠城｡梧枚繝��繧ｿ縺九ｉ縺ｮ繧ｭ繝ｼ繝ｯ繝ｼ繝画､懃ｴ｢
+  const matchingQ = allQuestions.find(q => q.text.includes(query) || (q.why && q.why.includes(query)));
+  if (matchingQ) {
+    return `縺昴�繧ｭ繝ｼ繝ｯ繝ｼ繝峨↓髢｢騾｣縺吶ｋ蝠城｡後ョ繝ｼ繧ｿ縺瑚ｦ九▽縺九ｊ縺ｾ縺励◆縲�<br><br><b>髢｢騾｣遏･隴�:</b> ${matchingQ.why.slice(0, 150)}...<br><br>隧ｳ縺励＞蜀�ｮｹ縺ｯ縲∝推遘醍岼縺ｮ邱ｴ鄙貞撫鬘後〒遒ｺ隱阪＠縺ｦ縺ｿ縺ｦ縺上□縺輔＞縲Ａ;
+  }
+  
+  return `縲�${query}縲阪↓縺､縺�※縺ｯ縲∫樟蝨ｨ遘√�繝��繧ｿ繝吶�繧ｹ縺ｫ縺ｯ逶ｴ謗･逧�↑隗｣隱ｬ縺後≠繧翫∪縺帙ｓ縲らｵ悟霧逕ｨ隱槭ｄ迚ｹ螳壹�蜊倩ｪ橸ｼ井ｾ�:縲郡WOT縲阪檎峡蜊�遖∵ｭ｢豕輔阪碁剞逡悟茜逶翫阪↑縺ｩ�峨ｒ蜈･蜉帙＠縺ｦ縺ｿ縺ｦ縺上□縺輔＞縲Ａ;
+}
+
+// ===== Navigation =====
+function goHome() { 
+  const chatPanel = document.getElementById('floatingChatPanel');
+  if (chatPanel) chatPanel.classList.remove('show');
+  renderHome(); 
+}
+
+function setActiveNav(id) {
+ document.querySelectorAll('.nav-item').forEach(n =>n.classList.remove('active'));
+ document.getElementById(id)?.classList.add('active');
+}
+
+// ===== Analysis Center =====
+function showAnalysis() {
+ currentScreen = 'analysis';
+ document.getElementById('homeScreen').classList.add('hidden');
+ document.getElementById('quizScreen').classList.add('hidden');
+ document.getElementById('analysisScreen').classList.remove('hidden');
+ document.getElementById('progressWrap').style.display = 'none';
+ document.getElementById('headerTitle').textContent = '蜷域�ｼ繧｢繝峨ヰ繧､繧ｶ繝ｼ';
+ document.getElementById('headerCounter').textContent = '';
+ setActiveNav('navAnalysis');
+
+ const SUBJECTS = ['莨∵･ｭ邨悟霧逅�ｫ�','雋｡蜍吶�莨夊ｨ�','驕句霧邂｡逅�','邨梧ｸ亥ｭｦ','邨悟霧豕募漁','邨悟霧諠��ｱ繧ｷ繧ｹ繝�Β','荳ｭ蟆丈ｼ∵･ｭ謾ｿ遲�'];
+
+ // --- 1. stats縺九ｉ蜈ｨ菴馴寔險� ---
+ let totalAttempts = 0, totalCorrects = 0;
+ let touchedQIds = new Set(Object.keys(stats));
+ Object.values(stats).forEach(s => {
+   totalAttempts += s.attempts;
+   totalCorrects += s.corrects;
+ });
+ document.getElementById('anTotalAnswered').textContent = totalAttempts;
+ document.getElementById('anTotalCorrect').textContent = totalCorrects;
+ document.getElementById('anOverallPct').textContent = totalAttempts ? Math.round(totalCorrects/totalAttempts*100)+'%' : '--';
+ const contactPct = allQuestions.length ? Math.round(touchedQIds.size/allQuestions.length*100) : 0;
+ document.getElementById('anContactRate').textContent = contactPct+'%';
+
+ // --- 2. 遘醍岼蛻･髮�ｨ� (stats繝吶�繧ｹ) ---
+ let subjectStats = {};
+ SUBJECTS.forEach(s => subjectStats[s] = { attempts:0, corrects:0, uniqueQ:new Set() });
+ Object.keys(stats).forEach(qId => {
+   const qObj = allQuestions.find(q => q.id === qId);
+   if (qObj && subjectStats[qObj.subject]) {
+     subjectStats[qObj.subject].attempts += stats[qId].attempts;
+     subjectStats[qObj.subject].corrects += stats[qId].corrects;
+     subjectStats[qObj.subject].uniqueQ.add(qId);
+   }
+ });
+
+ // --- 3. 遘醍岼蛻･繝舌� 雜ｳ蛻�ｊ繧｢繝ｩ繝ｼ繝井ｻ倥″ ---
+ const barsEl = document.getElementById('anSubjectBars');
+ let barsHtml = '';
+ let chartData = [];
+ SUBJECTS.forEach(s => {
+   const ss = subjectStats[s];
+   const pct = ss.attempts > 0 ? Math.round(ss.corrects/ss.attempts*100) : null;
+   chartData.push(pct || 0);
+   const totalQ = allQuestions.filter(q=>q.subject===s).length;
+   const isKissetsu = pct !== null && pct < 40; // 雜ｳ蛻�ｊ繝ｪ繧ｹ繧ｯ
+   const isBad = pct !== null && pct < 60;
+   const cls = pct === null ? '' : pct >= 60 ? 'good' : pct >= 40 ? 'warn' : 'bad';
+   const badge = pct === null ? '<span style="font-size:11px;color:#999">譛ｪ謖第姶</span>'
+               : isKissetsu ? '<span class="an-pass-badge fail" style="background:#FF4444;color:#fff">笶苓ｶｳ蛻�ｊ繝ｪ繧ｹ繧ｯ</span>'
+               : isBad ? '<span class="an-pass-badge fail">隕∝ｼｷ蛹�</span>'
+               : '<span class="an-pass-badge pass">蜷域�ｼ蝨�</span>';
+   const pctStr = pct !== null ? pct+'%' : '--';
+   const detail = ss.attempts > 0 ? `${ss.corrects}/${ss.attempts}蝗樒ｭ披｢蝠城｡�${totalQ}荳ｭ${ss.uniqueQ.size}蝠乗磁隗ｦ` : '縺ｾ縺�譛ｪ謖第姶';
+   barsHtml += `<div class="an-subj-row" style="${isKissetsu?'border-left:3px solid #FF4444;padding-left:8px;':''}">
+     <div class="an-subj-meta"><span class="an-subj-name">${s} ${badge}</span><span class="an-subj-pct ${cls}">${pctStr}</span></div>
+     <div class="an-bar-track"><div class="an-bar-fill ${cls}" style="width:${pct||0}%;"></div>
+       <div style="position:absolute;left:60%;top:0;bottom:0;border-left:2px dashed rgba(255,70,70,0.5);"></div>
+     </div>
+     <div class="an-subj-detail">${detail}</div>
+   </div>`;
+ });
+ barsEl.innerHTML = barsHtml;
+
+ // --- 4. 繝ｬ繝ｼ繝繝ｼ繝√Ε繝ｼ繝� ---
+ const ctx = document.getElementById('radarChart')?.getContext('2d');
+ if (ctx) {
+   if (radarChartInstance) radarChartInstance.destroy();
+   radarChartInstance = new window.Chart(ctx, {
+     type: 'radar',
+     data: {
+       labels: ['莨∵･ｭ邨悟霧','雋｡蜍吩ｼ夊ｨ�','驕句霧邂｡逅�','邨梧ｸ亥ｭｦ','豕募漁','諠��ｱ','荳ｭ蟆�'],
+       datasets: [{
+         label: '螳夂捩邇�(%)',
+         data: chartData,
+         backgroundColor: 'rgba(9,132,227,0.15)',
+         borderColor: '#0984e3',
+         pointBackgroundColor: '#0984e3',
+         borderWidth: 2
+       }, {
+         label: '蜷域�ｼ繝ｩ繧､繝ｳ(60%)',
+         data: [60,60,60,60,60,60,60],
+         backgroundColor: 'rgba(255,70,70,0.05)',
+         borderColor: 'rgba(255,70,70,0.5)',
+         borderWidth: 1,
+         borderDash: [5,5],
+         pointRadius: 0
+       }]
+     },
+     options: {
+       scales: {
+         r: {
+           min: 0, max: 100, ticks: { display: false, stepSize: 20 },
+           angleLines: { color:'rgba(0,0,0,0.08)' },
+           grid: { color:'rgba(0,0,0,0.08)' },
+           pointLabels: { font:{ size:10 }, color:'#555' }
+         }
+       },
+       plugins: { legend: { display: false } }
+     }
+   });
+ }
+
+ // --- 5. 闍ｦ謇句撫鬘� TOP5 (attempts螟壹＞縺ｮ縺ｫ豁｣隗｣邇�′菴弱＞) ---
+ const weakEl = document.getElementById('anWeakList');
+ const weakItems = Object.entries(stats)
+   .filter(([,s]) => s.attempts >= 2)
+   .map(([qId, s]) => ({
+     qId,
+     rate: Math.round(s.corrects/s.attempts*100),
+     attempts: s.attempts,
+     corrects: s.corrects
+   }))
+   .sort((a,b) => a.rate - b.rate)
+   .slice(0, 5);
+
+ if (weakItems.length === 0) {
+   weakEl.innerHTML = '<div style="font-size:13px;color:var(--text-muted);">2蝗樔ｻ･荳願ｧ｣縺�◆蝠城｡後�繝��繧ｿ縺後∪縺�縺ゅｊ縺ｾ縺帙ｓ縲�</div>';
+ } else {
+   let wHtml = '';
+   weakItems.forEach((item, i) => {
+     const q = allQuestions.find(x => x.id === item.qId);
+     if (!q) return;
+     wHtml += `<div class="an-wrong-item" onclick="jumpToQuestion('${item.qId}')">
+       <div class="an-wrong-num" style="background:#FF4444;">${i+1}</div>
+       <div style="flex:1">
+         <div class="an-wrong-text">${q.text.substring(0,55)}...</div>
+         <div class="an-wrong-subj">${q.subject} 窶｢ ${item.attempts}蝗樊倦謌ｦ繝ｻ豁｣隗｣邇�<b style="color:${item.rate<40?'#FF4444':'#e17055'}">${item.rate}%</b></div>
+       </div>
+     </div>`;
+   });
+   weakEl.innerHTML = wHtml;
+ }
+
+ // --- 6. 髢馴＆縺�Μ繧ｹ繝� ---
+ document.getElementById('anWrongCount').textContent = wrongList.length;
+ const wListEl = document.getElementById('anWrongList');
+ if (!wrongList.length) {
+   wListEl.innerHTML = '<div style="font-size:13px;color:var(--text-muted);padding:8px 0;">髢馴＆縺医◆蝠城｡後�縺ゅｊ縺ｾ縺帙ｓ縲�</div>';
+ } else {
+   let wHtml = '';
+   wrongList.slice(0, 20).forEach((qid, i) => {
+     const q = allQuestions.find(x => x.id === qid);
+     if (!q) return;
+     const s = stats[qid];
+     const rateStr = s && s.attempts > 0 ? `${Math.round(s.corrects/s.attempts*100)}%` : '--';
+     wHtml += `<div class="an-wrong-item" onclick="jumpToQuestion('${qid}')">
+       <div class="an-wrong-num">${i+1}</div>
+       <div style="flex:1">
+         <div class="an-wrong-text">${q.text.substring(0,55)}...</div>
+         <div class="an-wrong-subj">${q.subject} 窶｢ 豁｣遲皮紫: ${rateStr}</div>
+       </div>
+     </div>`;
+   });
+   wListEl.innerHTML = wHtml;
+ }
+}
+
+// ===== AI蟄ｦ鄙貞�譫舌Ξ繝昴�繝� =====
+async function runAIAnalysis() {
+ const btn = document.getElementById('aiAnalyzeBtn');
+ const content = document.getElementById('aiReportContent');
+ btn.disabled = true;
+ btn.textContent = '笨ｨ AI縺悟�譫蝉ｸｭ...';
+ content.innerHTML = '<div style="color:var(--text-muted);">繝��繧ｿ繧定ｪｭ縺ｿ霎ｼ縺ｿ縲；emini 2.5 Flash縺悟�譫蝉ｸｭ縺ｧ縺吶ょｰ代�♀蠕�■縺上□縺輔＞...</div>';
+
+ const SUBJECTS = ['莨∵･ｭ邨悟霧逅�ｫ�','雋｡蜍吶�莨夊ｨ�','驕句霧邂｡逅�','邨梧ｸ亥ｭｦ','邨悟霧豕募漁','邨悟霧諠��ｱ繧ｷ繧ｹ繝�Β','荳ｭ蟆丈ｼ∵･ｭ謾ｿ遲�'];
+ let subjectStats = {};
+ SUBJECTS.forEach(s => subjectStats[s] = { attempts:0, corrects:0, uniqueQ:new Set() });
+ Object.keys(stats).forEach(qId => {
+   const qObj = allQuestions.find(q => q.id === qId);
+   if (qObj && subjectStats[qObj.subject]) {
+     subjectStats[qObj.subject].attempts += stats[qId].attempts;
+     subjectStats[qObj.subject].corrects += stats[qId].corrects;
+     subjectStats[qObj.subject].uniqueQ.add(qId);
+   }
+ });
+
+ // 闍ｦ謇句撫鬘後�隧ｳ邏ｰ繧貞庶髮�
+ const weakDetails = Object.entries(stats)
+   .filter(([,s]) => s.attempts >= 2 && s.corrects/s.attempts < 0.5)
+   .sort((a,b) => (a[1].corrects/a[1].attempts) - (b[1].corrects/b[1].attempts))
+   .slice(0, 8)
+   .map(([qId, s]) => {
+     const q = allQuestions.find(x => x.id === qId);
+     return q ? `縲�${q.text.substring(0,40)}...縲�(${q.subject}, ${s.attempts}蝗樊倦謌ｦ繝ｻ豁｣隗｣${s.corrects}蝗�)` : null;
+   })
+   .filter(Boolean);
+
+ const subjSummary = SUBJECTS.map(s => {
+   const ss = subjectStats[s];
+   const pct = ss.attempts > 0 ? Math.round(ss.corrects/ss.attempts*100) : null;
+   return `${s}: ${pct !== null ? pct+'%(謗･隗ｦ'+ss.uniqueQ.size+'蝠�)' : '譛ｪ謖第姶'}`;
+ }).join('\n');
+
+ const totalAttempts = Object.values(stats).reduce((a,s)=>a+s.attempts,0);
+ const totalCorrects = Object.values(stats).reduce((a,s)=>a+s.corrects,0);
+ const touchRate = allQuestions.length ? Math.round(Object.keys(stats).length/allQuestions.length*100) : 0;
+
+ const prompt = `荳ｭ蟆丈ｼ∵･ｭ險ｺ譁ｭ螢ｫ蜿鈴ｨ鍋函縺ｮ蟄ｦ鄙偵ョ繝ｼ繧ｿ繧貞�譫舌＠縺ｦ縲∝ｮ溷ｻｳ逧�↑繧｢繝峨ヰ繧､繧ｹ繧貞�縺励※縺上□縺輔＞縲�
+
+縲仙ｭｦ鄙偵ョ繝ｼ繧ｿ縲�
+邱丞屓遲疲焚: ${totalAttempts}蝗�
+邱乗ｭ｣隗｣謨ｰ: ${totalCorrects}蝗�
+豁｣遲皮紫: ${totalAttempts ? Math.round(totalCorrects/totalAttempts*100) : 0}%
+蝠城｡梧磁隗ｦ邇�: ${touchRate}%�亥�${allQuestions.length}蝠丈ｸｭ${Object.keys(stats).length}蝠乗桃菴懶ｼ�
+
+遘醍岼蛻･豁｣遲皮紫:
+${subjSummary}
+
+闍ｦ謇句撫鬘鯉ｼ育音縺ｫ螟壹￥髢馴＆縺医※縺�ｋ��:
+${weakDetails.length > 0 ? weakDetails.join('\n') : '縺ｾ縺�蜊∝�縺ｪ繝��繧ｿ縺ｪ縺�'}
+
+莉･荳九ｒ蠢�★蜷ｫ繧√※蛻�梵縺励※縺上□縺輔＞��
+1. 迴ｾ蝨ｨ縺ｮ螳溷鴨隧穂ｾ｡�亥粋譬ｼ縺ｾ縺ｧ縺ｮ霍晞屬諢溘ｒ蜈ｷ菴鍋噪縺ｫ��
+2. 雜ｳ蛻�ｊ繝ｪ繧ｹ繧ｯ蛻玲嫌��40%譛ｪ貅遘醍岼縺ｫ隴ｦ蜻奇ｼ�
+3. 闍ｦ謇句撫鬘後°繧峨後♀縺昴ｉ縺城俣驕輔≧繧ｳ繝ｳ繧ｻ繝励ヨ縲阪�謗ｨ貂ｬ縺ｨ蟇ｾ遲�
+4. 莉翫☆縺舌ｄ繧九∋縺榊ｭｦ鄙偵い繧ｯ繧ｷ繝ｧ繝ｳ�亥━蜈磯��ｽ堺ｻ倥″��
+5. 蜷域�ｼ縺ｫ蠢�ｦ√↑谿九ｊ蜍牙ｼｷ譎る俣縺ｮ逶ｮ螳�
+
+蝗樒ｭ斐�邂�擅譖ｸ縺阪〒縲∫ｵｵ譁�ｭ暦ｼ遺怛笞��条沒檎ｭ会ｼ峨ｒ蟇ｾ蠢懊ヶ繝ｩ繧ｦ繧ｶ縺ｪ縺ｮ縺ｧ菴ｿ縺｣縺ｦ縺上□縺輔＞縲Ａ;
+
+ try {
+   const result = await callGemini(prompt);
+   content.innerHTML = result.replace(/\n/g, '<br>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+ } catch(e) {
+   content.innerHTML = `<span style="color:#e74c3c">繧ｨ繝ｩ繝ｼ: ${e.message}</span>`;
+ }
+ btn.disabled = false;
+ btn.textContent = '�､� AI縺悟ｭｦ鄙偵ョ繝ｼ繧ｿ繧貞�譫舌☆繧�';
+}
+
+function jumpToQuestion(qid) {
+ const q = allQuestions.find(x => x.id === qid);
+ if (!q) return;
+ currentSubject = q.subject;
+ filteredQ = [q];
+ idx = 0; score = 0;
+ showQuizScreen();
+ showQuestion();
+}
+
+function resetAnalysis() {
+ if (!confirm('蟄ｦ鄙貞ｱ･豁ｴ繧偵☆縺ｹ縺ｦ繝ｪ繧ｻ繝�ヨ縺励∪縺吶°�滂ｼ域ｭ｣隗｣邇��螳夂捩邇�ョ繝ｼ繧ｿ繧よｶ医∴縺ｾ縺呻ｼ�')) return;
+ localStorage.removeItem('sme_history');
+ localStorage.removeItem('sme_stats');
+ stats = {};
+ showAnalysis();
+}
+
+// ===== Sync =====
+function showSyncModal() {
+ const existing = document.getElementById('syncOverlay');
+ if (existing) existing.remove();
+
+ const data = {
+  bookmarks: bookmarks,
+  wrongList: wrongList,
+  history: JSON.parse(localStorage.getItem('sme_history') || '[]'),
+  exportedAt: new Date().toISOString()
+ };
+
+ const overlay = document.createElement('div');
+ overlay.id = 'syncOverlay';
+ overlay.className = 'sync-overlay';
+ overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
+ overlay.innerHTML = `
+ <div class="sync-modal">
+  <h3>繝�ヰ繧､繧ｹ髢灘酔譛�</h3>
+  <p>PC縺ｨ繧ｹ繝槭�縺ｧ蟄ｦ鄙偵ョ繝ｼ繧ｿ繧貞�譛峨〒縺阪∪縺吶�<br>縲後お繧ｯ繧ｹ繝昴�繝医阪〒繧ｳ繝ｼ繝峨ｒ繧ｳ繝斐�縺励√ｂ縺�ｸ譁ｹ縺ｮ繝�ヰ繧､繧ｹ縺ｧ縲後う繝ｳ繝昴�繝医阪↓雋ｼ繧贋ｻ倥￠縺ｦ縺上□縺輔＞縲�</p>
+  <div id="syncStatus"></div>
+  <button class="sync-btn primary" onclick="exportSync()">繧ｨ繧ｯ繧ｹ繝昴�繝茨ｼ医％縺ｮ繝�ヰ繧､繧ｹ縺ｮ繝��繧ｿ繧偵さ繝斐���</button>
+  <textarea class="sync-textarea" id="syncTextarea" placeholder="縺薙％縺ｫ繧､繝ｳ繝昴�繝医☆繧九ョ繝ｼ繧ｿ繧定ｲｼ繧贋ｻ倥￠..."></textarea>
+  <button class="sync-btn secondary" onclick="importSync()">繧､繝ｳ繝昴�繝茨ｼ郁ｲｼ繧贋ｻ倥￠縺溘ョ繝ｼ繧ｿ繧貞渚譏���</button>
+  <hr style="margin:16px 0;border:none;border-top:1px solid var(--border);">
+  <h3 style="font-size:16px;">蝠城｡後�逕ｨ隱槭ｒ霑ｽ蜉�</h3>
+  <p>莉悶�AI縺ｫ荳九�繝輔か繝ｼ繝槭ャ繝医〒JSON繧剃ｽ懊▲縺ｦ繧ゅｉ縺�∬ｲｼ繧贋ｻ倥￠縺ｦ縲瑚ｿｽ蜉�縲阪ｒ謚ｼ縺励※縺上□縺輔＞縲�</p>
+  <details style="margin-bottom:10px;font-size:12px;color:var(--text-secondary);">
+   <summary style="cursor:pointer;font-weight:600;color:var(--primary);">AI縺ｸ縺ｮ繧ｳ繝斐�逕ｨ繝励Ο繝ｳ繝励ヨ�医ち繝��縺ｧ螻暮幕��</summary>
+   <pre style="background:var(--bg);padding:10px;border-radius:8px;overflow-x:auto;margin-top:8px;white-space:pre-wrap;font-size:11px;">莉･荳九�JSON蠖｢蠑上〒荳ｭ蟆丈ｼ∵･ｭ險ｺ譁ｭ螢ｫ縺ｮ荳蝠丈ｸ遲斐ｒ菴懊▲縺ｦ縺上□縺輔＞縲�
+{
+  "questions": [
+    {
+      "subject": "莨∵･ｭ邨悟霧逅�ｫ�",
+      "section": "邨悟霧謌ｦ逡･",
+      "text": "蝠城｡梧枚",
+      "choices": ["驕ｸ謚櫁いA","驕ｸ謚櫁いB","驕ｸ謚櫁いC","驕ｸ謚櫁いD"],
+      "correct": 0,
+      "why": "隗｣隱ｬ譁�",
+      "terms": {"逕ｨ隱槫錐": "逕ｨ隱槭�諢丞袖"}
+    }
+  ],
+  "examples": [
+    {
+      "term": "逕ｨ隱槫錐",
+      "aliases": ["蛻･蜷�"],
+      "oneliner": "荳險縺ｧ險縺�→",
+      "metaphor": "霄ｫ霑代↑豈泌湊",
+      "case": "荳ｭ蟆丈ｼ∵･ｭ縺ｮ莠倶ｾ�"
+    }
+  ]
+}
+subject縺ｯ谺｡縺ｮ7縺､縺ｮ縺�★繧後°�壻ｼ∵･ｭ邨悟霧逅�ｫ�, 雋｡蜍吶�莨夊ｨ�, 驕句霧邂｡逅�, 邨梧ｸ亥ｭｦ, 邨悟霧豕募漁, 邨悟霧諠��ｱ繧ｷ繧ｹ繝�Β, 荳ｭ蟆丈ｼ∵･ｭ謾ｿ遲�
+correct縺ｯ豁｣隗｣縺ｮ驕ｸ謚櫁い縺ｮ逡ｪ蜿ｷ��0蟋九∪繧奇ｼ�</pre>
+  </details>
+  <textarea class="sync-textarea" id="addDataTextarea" placeholder="AI縺檎函謌舌＠縺櫟SON繧偵％縺薙↓雋ｼ繧贋ｻ倥￠..." style="height:120px;"></textarea>
+  <button class="sync-btn primary" onclick="importAddData()">蝠城｡後�逕ｨ隱槭ｒ霑ｽ蜉�縺吶ｋ</button>
+  <div id="addDataStatus"></div>
+  <button class="sync-btn danger" onclick="document.getElementById('syncOverlay').remove()">髢峨§繧�</button>
+ </div>`;
+ document.body.appendChild(overlay);
+}
+
+function exportSync() {
+ const data = {
+  v: 2,
+  bookmarks: bookmarks,
+  wrongList: wrongList,
+  history: JSON.parse(localStorage.getItem('sme_history') || '[]'),
+  exportedAt: new Date().toISOString()
+ };
+ const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+ const ta = document.getElementById('syncTextarea');
+ ta.value = encoded;
+ ta.select();
+ navigator.clipboard.writeText(encoded).then(() => {
+  showSyncStatus('繧ｯ繝ｪ繝��繝懊�繝峨↓繧ｳ繝斐�縺励∪縺励◆��', 'ok');
+ }).catch(() => {
+  showSyncStatus('繝�く繧ｹ繝医ｒ驕ｸ謚槭＠縺ｾ縺励◆縲よ焔蜍輔〒繧ｳ繝斐�縺励※縺上□縺輔＞縲�', 'ok');
+ });
+}
+
+function importSync() {
+ const ta = document.getElementById('syncTextarea');
+ const raw = ta.value.trim();
+ if (!raw) { showSyncStatus('繝��繧ｿ繧定ｲｼ繧贋ｻ倥￠縺ｦ縺上□縺輔＞', 'err'); return; }
+ try {
+  const json = JSON.parse(decodeURIComponent(escape(atob(raw))));
+  if (!json.bookmarks && !json.wrongList && !json.history) throw new Error('invalid');
+
+  // Merge bookmarks (union)
+  const newBookmarks = [...new Set([...bookmarks, ...(json.bookmarks || [])])];
+  // Merge wrong list (union)
+  const newWrong = [...new Set([...wrongList, ...(json.wrongList || [])])];
+  // Merge history (append new entries by timestamp)
+  const existingHist = JSON.parse(localStorage.getItem('sme_history') || '[]');
+  const existingTs = new Set(existingHist.map(h => h.ts));
+  const newHist = [...existingHist, ...(json.history || []).filter(h => !existingTs.has(h.ts))];
+  newHist.sort((a,b) => a.ts - b.ts);
+
+  bookmarks = newBookmarks;
+  wrongList = newWrong;
+  localStorage.setItem('sme_bookmarks2', JSON.stringify(bookmarks));
+  localStorage.setItem('sme_wrong2', JSON.stringify(wrongList));
+  localStorage.setItem('sme_history', JSON.stringify(newHist));
+
+  showSyncStatus(`蜷梧悄螳御ｺ�ｼ� 繝悶ャ繧ｯ繝槭�繧ｯ${bookmarks.length}莉ｶ / 蠕ｩ鄙�${wrongList.length}莉ｶ / 螻･豁ｴ${newHist.length}莉ｶ`, 'ok');
+ } catch(e) {
+  showSyncStatus('繝��繧ｿ縺檎┌蜉ｹ縺ｧ縺吶よｭ｣縺励＞繧ｨ繧ｯ繧ｹ繝昴�繝医さ繝ｼ繝峨ｒ雋ｼ繧贋ｻ倥￠縺ｦ縺上□縺輔＞縲�', 'err');
+ }
+}
+
+function showSyncStatus(msg, type) {
+ const el = document.getElementById('syncStatus');
+ el.className = 'sync-status ' + type;
+ el.textContent = msg;
+}
+
+function importAddData() {
+ const ta = document.getElementById('addDataTextarea');
+ const statusEl = document.getElementById('addDataStatus');
+ const raw = ta.value.trim();
+ if (!raw) { statusEl.className='sync-status err'; statusEl.textContent='JSON繧定ｲｼ繧贋ｻ倥￠縺ｦ縺上□縺輔＞'; return; }
+
+ try {
+  const data = JSON.parse(raw);
+  let addedQ = 0, addedE = 0, skippedQ = 0;
+
+  // Add questions
+  if (data.questions && Array.isArray(data.questions)) {
+   data.questions.forEach((q, i) => {
+    if (!q.text || !q.choices || q.correct === undefined) return;
+    // Generate ID if missing
+    if (!q.id) q.id = 'import_' + Date.now().toString(36) + '_' + i;
+    // Skip duplicates
+    if (allQuestions.some(eq => eq.id === q.id || eq.text === q.text)) { skippedQ++; return; }
+    // Normalize subject
+    if (q.subject && q.subject.includes("雋｡蜍�")) q.subject = "雋｡蜍吶�莨夊ｨ�";
+    if (q.subject && q.subject.includes("驕句霧")) q.subject = "驕句霧邂｡逅�";
+    if (q.subject && (q.subject.includes("謾ｿ遲�") || q.subject.includes("荳ｭ蟆�"))) q.subject = "荳ｭ蟆丈ｼ∵･ｭ謾ｿ遲�";
+    if (q.subject && (q.subject.includes("諠��ｱ") || q.subject.includes("IT"))) q.subject = "邨悟霧諠��ｱ繧ｷ繧ｹ繝�Β";
+    if (q.subject && q.subject.includes("豕募漁")) q.subject = "邨悟霧豕募漁";
+    allQuestions.push(q);
+    addedQ++;
+   });
+  }
+
+  // Add examples
+  if (data.examples && Array.isArray(data.examples)) {
+   data.examples.forEach(e => {
+    if (!e.term) return;
+    // Skip duplicates
+    if (concreteExamples.some(ce => ce.term === e.term)) return;
+    concreteExamples.push(e);
+    addedE++;
+   });
+  }
+
+  // Save added data to localStorage so it persists
+  let custom = JSON.parse(localStorage.getItem('sme_custom_data') || '{"questions":[],"examples":[]}');
+  if (data.questions) custom.questions.push(...data.questions.filter(q => q.text && q.choices));
+  if (data.examples) custom.examples.push(...data.examples.filter(e => e.term));
+  localStorage.setItem('sme_custom_data', JSON.stringify(custom));
+
+  // Update UI
+  document.getElementById('totalQ').textContent = allQuestions.length.toLocaleString();
+  const heroCnt = document.getElementById('heroTotalQ');
+  if (heroCnt) heroCnt.textContent = allQuestions.length.toLocaleString();
+
+  statusEl.className = 'sync-status ok';
+  statusEl.textContent = `霑ｽ蜉�螳御ｺ�ｼ� 蝠城｡�+${addedQ}莉ｶ / 逕ｨ隱�+${addedE}莉ｶ${skippedQ ? ` (驥崎､�${skippedQ}莉ｶ繧ｹ繧ｭ繝��)` : ''}`;
+  ta.value = '';
+ } catch(e) {
+  statusEl.className = 'sync-status err';
+  statusEl.textContent = 'JSON縺ｮ蠖｢蠑上′荳肴ｭ｣縺ｧ縺吶�I縺ｫ蜀咲函謌舌＠縺ｦ繧ゅｉ縺｣縺ｦ縺上□縺輔＞縲�';
+ }
+}
+
+// ===== 繝帙�繝�逕ｻ髱｢�壻ｻ頑律縺ｮ縺翫☆縺吶ａ蟄ｦ鄙� =====
+function showDailyRecommend() {
+  const card = document.getElementById('aiRecommendCard');
+  const textEl = document.getElementById('aiRecommendText');
+  if (!card || !textEl) return;
+
+  // 縺ｾ縺�1蝠上ｂ隗｣縺�※縺ｪ縺代ｌ縺ｰ蛻晏ｭｦ閠�髄縺代Γ繝�そ繝ｼ繧ｸ
+  const totalAttempts = Object.values(stats).reduce((a,s) => a + s.attempts, 0);
+  if (totalAttempts === 0) {
+    card.style.display = '';
+    textEl.innerHTML = '蛻昴ａ縺ｦ縺ｮ譁ｹ縺ｸ 窶� 縺ｾ縺壹�<b>莨∵･ｭ邨悟霧逅�ｫ�</b>縺九ｉ蟋九ａ縺ｾ縺励ｇ縺�ゆｺ梧ｬ｡隧ｦ鬨薙↓繧ら峩邨舌☆繧区怙驥崎ｦ∫ｧ醍岼縺ｧ縺吶�10蝠上□縺代〒繧０K��';
+    return;
+  }
+
+  // stats縺九ｉ繝ｭ繝ｼ繧ｫ繝ｫ縺ｧ謗ｨ阮ｦ繧堤函謌撰ｼ�PI蜻ｼ縺ｰ縺壹↓鬮倬溯｡ｨ遉ｺ��
+  const SUBJECTS = ['莨∵･ｭ邨悟霧逅�ｫ�','雋｡蜍吶�莨夊ｨ�','驕句霧邂｡逅�','邨梧ｸ亥ｭｦ','邨悟霧豕募漁','邨悟霧諠��ｱ繧ｷ繧ｹ繝�Β','荳ｭ蟆丈ｼ∵･ｭ謾ｿ遲�'];
+  const subjData = {};
+  SUBJECTS.forEach(s => { subjData[s] = { attempts:0, corrects:0, touched:0, total:0 }; });
+  allQuestions.forEach(q => { if (subjData[q.subject]) subjData[q.subject].total++; });
+  Object.entries(stats).forEach(([qId, s]) => {
+    const q = allQuestions.find(x => x.id === qId);
+    if (q && subjData[q.subject]) {
+      subjData[q.subject].attempts += s.attempts;
+      subjData[q.subject].corrects += s.corrects;
+      subjData[q.subject].touched++;
+    }
+  });
+
+  // 蠑ｱ轤ｹ遘醍岼繧堤音螳�
+  let worstSubj = null, worstPct = 100;
+  let untouchedSubj = null;
+  SUBJECTS.forEach(s => {
+    const d = subjData[s];
+    if (d.touched === 0 && !untouchedSubj) { untouchedSubj = s; return; }
+    if (d.attempts > 0) {
+      const pct = Math.round(d.corrects / d.attempts * 100);
+      if (pct < worstPct) { worstPct = pct; worstSubj = s; }
+    }
+  });
+
+  // 蠕ｩ鄙貞ｯｾ雎｡
+  const wrongCount = wrongList.length;
+
+  let msg = '';
+  if (wrongCount >= 5) {
+    msg += `<b>蠕ｩ鄙貞━蜈茨ｼ�</b> 髢馴＆縺医◆蝠城｡後′${wrongCount}莉ｶ縺ゅｊ縺ｾ縺吶ゅ悟ｾｩ鄙偵阪Δ繝ｼ繝峨〒闍ｦ謇九ｒ貎ｰ縺励∪縺励ｇ縺��<br>`;
+  }
+  if (untouchedSubj) {
+    msg += `<b>${untouchedSubj}</b>縺後∪縺�譛ｪ謖第姶縺ｧ縺吶ゆｻ頑律10蝠上□縺代〒繧りｧｦ繧後※縺ｿ縺ｾ縺励ｇ縺��<br>`;
+  } else if (worstSubj && worstPct < 60) {
+    msg += `<b>${worstSubj}</b>縺�${worstPct}%縺ｧ雜ｳ蛻�ｊ繝ｪ繧ｹ繧ｯ縺ｧ縺吶る寔荳ｭ逧�↓蜿悶ｊ邨�∩縺ｾ縺励ｇ縺��<br>`;
+  }
+
+  // 謗･隗ｦ邇�
+  const touchRate = Math.round(Object.keys(stats).length / allQuestions.length * 100);
+  if (touchRate < 50) {
+    msg += `蝠城｡梧磁隗ｦ邇�${touchRate}%縲ゅ∪縺�蜊雁�莉･荳翫�蝠城｡後↓隗ｦ繧後※縺�∪縺帙ｓ縲ょｹ�ｺ�￥隗｣縺阪∪縺励ｇ縺�Ａ;
+  } else if (touchRate < 80) {
+    msg += `謗･隗ｦ邇�${touchRate}%縲ゅ≠縺ｨ蟆代＠縺ｧ蜈ｨ蝠丞宛隕�〒縺吶よ悴謖第姶縺ｮ蝠城｡後ｒ蜆ｪ蜈育噪縺ｫ蜃ｺ鬘後＠縺ｦ縺�∪縺吶Ａ;
+  } else {
+    msg += `謗･隗ｦ邇�${touchRate}%�√⊇縺ｼ蜈ｨ蝠上↓隗ｦ繧後※縺�∪縺吶よｭ｣隗｣邇��菴弱＞蝠城｡後ｒ驥咲せ蠕ｩ鄙偵＠縺ｾ縺励ｇ縺�Ａ;
+  }
+
+  card.style.display = '';
+  textEl.innerHTML = msg;
+}
+
+initApp();
+</script>
+</body>
+</html>
